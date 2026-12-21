@@ -1,0 +1,17 @@
+# Prototipo de Sistema Académico — UPG FIS (UNCP)
+
+Proyecto desarrollado durante las prácticas preprofesionales de **Inga Huamán, Joseph Jesús** (código 2023200625A), conforme al plan *“Implementación de Estrategias de Gestión Documental, Soporte Operativo y Desarrollo de Prototipo de Sistema Académico para la UPG FIS”*.
+
+## Contenido
+- `database/schema.sql` — base de datos relacional (MySQL/MariaDB) con 13 tablas y datos de prueba.
+- `backend/api.php` + `backend/config.php` — API REST en PHP (PDO) para login, usuarios, cursos, notas, matrícula, pagos, tickets, auditoría y reportes.
+- `frontend/index.html` — prototipo funcional de demostración (sin instalación, usa localStorage).
+- `frontend/react.html` + `frontend/src/` — versión React (Vite) conectada a la API PHP; se abre con `npm run dev`.
+- `docs/` — manual de usuario, guía de instalación y casos de prueba.
+- `../EVIDENCIAS/` — capturas de los mockups y del prototipo.
+
+## Ejecución rápida
+Abra `frontend/index.html` con doble clic y use `MG-2026-014` / `1234`.
+
+## Tecnologías
+React · PHP 8 · MySQL/MariaDB · XAMPP · Node.js/npm · Git/GitHub · Figma · Postman.

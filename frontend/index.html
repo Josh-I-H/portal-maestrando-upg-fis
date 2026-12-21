@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal del Maestrando · Prototipo UPG-FIS</title>
+<style>
+:root{--verde:#0b6b4f;--verde2:#0f8a63;--crema:#faf9f5;--gris:#5f6b65;--borde:#dfe5e1;--rojo:#b3261e;--alerta:#f4b400}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--crema);color:#1d2a25;font-size:14px}
+header{background:var(--verde);color:#fff;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header .brand{font-weight:700;letter-spacing:.5px}
+header .brand small{display:block;font-weight:400;font-size:11px;opacity:.85}
+header .user{font-size:12px;display:flex;gap:12px;align-items:center}
+button{cursor:pointer;border:1px solid var(--verde);background:var(--verde);color:#fff;padding:7px 12px;border-radius:6px;font-size:12px}
+button.sec{background:#fff;color:var(--verde)}
+button.warn{background:#fff;color:var(--rojo);border-color:var(--rojo)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}
+nav{background:#fff;border-right:1px solid var(--borde);padding:16px 10px}
+nav h4{font-size:11px;text-transform:uppercase;color:var(--gris);margin:12px 8px 6px}
+nav a{display:block;padding:9px 10px;margin:2px 0;border-radius:6px;text-decoration:none;color:#264034;font-size:13px}
+nav a:hover{background:#e9f4ef}
+nav a.active{background:var(--verde);color:#fff}
+main{padding:22px 28px;max-width:1200px}
+.crumb{font-size:12px;color:var(--gris);margin-bottom:10px}
+h1{font-size:22px;color:var(--verde);margin-bottom:4px}
+h2{font-size:15px;margin:18px 0 8px;color:#204233}
+.sub{color:var(--gris);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px}
+.card .k{font-size:11px;color:var(--gris);text-transform:uppercase}
+.card .v{font-size:24px;font-weight:700;color:var(--verde);margin-top:4px}
+.card .m{font-size:11px;color:var(--gris);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--borde);border-radius:8px;overflow:hidden;margin:8px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--borde);text-align:left;font-size:12px}
+th{background:#eef5f1;color:#234;font-size:11px;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:#e6f4ec;color:#0b6b4f}
+.pill.warn{background:#fff4d6;color:#8a5a00}
+.pill.bad{background:#fde8e7;color:var(--rojo)}
+.pill.info{background:#e7effd;color:#174ea6}
+.box{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:11px;color:var(--gris);margin:8px 0 3px}
+input,select{width:100%;padding:8px;border:1px solid var(--borde);border-radius:6px;font-size:13px;background:#fff}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.step{padding:6px 10px;border-radius:20px;background:#eef5f1;font-size:11px;color:var(--gris)}
+.step.on{background:var(--verde);color:#fff}
+.step.done{background:#d8ecdf;color:var(--verde)}
+.bar{height:8px;background:#e6ece8;border-radius:6px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--verde2)}
+.toast{position:fixed;right:18px;bottom:18px;background:#173c2f;color:#fff;padding:11px 16px;border-radius:8px;box-shadow:0 4px 14px #0003;display:none;z-index:99}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b6b4f,#0f8a63)}
+.login{background:#fff;border-radius:14px;padding:28px;width:380px;box-shadow:0 14px 40px #0003}
+.login h1{font-size:20px}.login p{color:var(--gris);margin:6px 0 14px}
+.login button{width:100%;margin-top:14px;padding:10px}
+.hint{font-size:11px;color:var(--gris);margin-top:12px;background:#f4f7f5;padding:8px;border-radius:6px}
+a.link{color:var(--verde);cursor:pointer;text-decoration:underline}
+.small{font-size:11px;color:var(--gris)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Prototipo funcional de demostracion - UPG-FIS / UNCP
+   Datos se guardan en localStorage. El backend PHP/MySQL esta en ../backend. */
+const KEY='upg_fis_demo_v2';
+const seed=()=>({
+ usuarios:[
+  {cod:'MG-2026-014',nombre:'INGA HUAMÁN, JOSEPH JESÚS',rol:'Maestrando',estado:'Activo',clave:'1234'},
+  {cod:'MG-2026-011',nombre:'Quispe Rojas, Ana',rol:'Maestrando',estado:'Activo',clave:'1234'},
+  {cod:'MG-2026-022',nombre:'Condor Ramos, Pedro',rol:'Maestrando',estado:'Bloqueado',clave:'1234'},
+  {cod:'DOC-0042',nombre:'Dr. Mendoza Paredes, Luis',rol:'Docente',estado:'Activo',clave:'1234'},
+  {cod:'ADM-0003',nombre:'Rojas Salas, Carla',rol:'Administrativo',estado:'Activo',clave:'1234'},
+  {cod:'SOP-0001',nombre:'Soporte FIS',rol:'Soporte',estado:'Activo',clave:'1234'}
+ ],
+ periodos:[{id:'2026-2',ini:'15/08/2026',fin:'20/12/2026',est:'Vigente'},{id:'2027-1',ini:'20/02/2027',fin:'—',est:'Programado'}],
+ cursos:[
+  {cod:'A201',nom:'Machine Learning I',cred:4,mod:'Presencial',doc:'Dr. Mendoza Paredes',u1:16,u2:null,asist:94},
+  {cod:'A202',nom:'Big Data y Arquitecturas de Datos',cred:4,mod:'Presencial',doc:'Dra. Salazar Quispe',u1:15,u2:null,asist:92},
+  {cod:'A203',nom:'Analítica Predictiva y Prescriptiva',cred:4,mod:'Presencial',doc:'Dr. Vilcapoma Ríos',u1:17,u2:null,asist:88},
+  {cod:'A204',nom:'Ética y Regulación de la IA',cred:2,mod:'Virtual',doc:'Dr. Ccora Medina',u1:17,u2:null,asist:100},
+  {cod:'A205',nom:'Seminario de Investigación I',cred:4,mod:'Virtual',doc:'Dra. Aliaga Lazo',u1:18,u2:null,asist:93}
+ ],
+ pagos:[{con:'Derecho de matrícula 2026-2',f:'14/08/2026',imp:400,est:'Pagado'},{con:'Cuota 1 · Ciclo II',f:'31/08/2026',imp:600,est:'Pagado'},{con:'Cuota 2 · Ciclo II',f:'30/09/2026',imp:600,est:'Pagado'},{con:'Cuota 3 · Ciclo II',f:'30/10/2026',imp:600,est:'Pagado'},{con:'Cuota 4 · Ciclo II',f:'30/11/2026',imp:600,est:'Pendiente'}],
+ tickets:[
+  {n:'T-0148',sol:'Condor Ramos, Pedro',cat:'Acceso',as:'No puedo ingresar al campus',pri:'Alta',est:'En atencion'},
+  {n:'T-0147',sol:'Quispe Rojas, Ana',cat:'Aula virtual',as:'No veo la Unidad 2',pri:'Media',est:'Abierto'},
+  {n:'T-0146',sol:'Dra. Aliaga Lazo',cat:'Notas',as:'Error al registrar notas',pri:'Alta',est:'Abierto'},
+  {n:'T-0145',sol:'Inga Huamán, Joseph',cat:'Matrícula',as:'Pago no reflejado',pri:'Media',est:'En atencion'}
+ ],
+ logs:[{f:'17/11 10:02',u:'Soporte FIS',a:'Restablecer contraseña',m:'Usuarios'},{f:'17/11 09:30',u:'Dra. Aliaga',a:'Registrar notas U1',m:'Notas'}],
+ matricula:{pago:false,sel:[],final:false}
+});
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
+let session=null,route='inicio';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+const log=(a,m)=>{DB.logs.unshift({f:new Date().toLocaleString('es-PE'),u:session?session.nombre:'Sistema',a,m});save()};
+const prom=()=>DB.cursos.filter(c=>c.u2!==null&&c.u2!==undefined).length;
+const navItems=()=>{
+ if(session.rol==='Maestrando')return [['inicio','Inicio'],['horario','Horario de clases'],['pagos','Pagos'],['info','Info. académica'],['notas','Notas'],['asistencia','Inasistencias'],['plan','Plan de estudios'],['situacion','Situación académica'],['tesis','Tesis y grado'],['aula','Aula virtual'],['matricula','Matrícula'],['tareas','Tareas'],['calificaciones','Calificaciones']];
+ if(session.rol==='Soporte')return [['mesa','Mesa de ayuda'],['consulta','Consulta de usuario']];
+ return [['panel','Panel general'],['usuarios','Usuarios y roles'],['periodos','Periodos y programas'],['gmat','Matrícula'],['actas','Actas y notas'],['gcursos','Cursos y aula virtual'],['reportes','Reportes'],['auditoria','Auditoría y sistema'],['mesa','Mesa de ayuda']];
+};
+function header(){return `<header><div class="brand">UNCP · ESCUELA DE POSGRADO<small>Facultad de Ingeniería de Sistemas · Prototipo UPG-FIS</small></div><div class="user"><span>${esc(session.nombre)} · ${esc(session.rol)}</span><button class="sec" onclick="salir()">Cerrar sesión</button></div></header>`}
+function shell(body){document.getElementById('app').innerHTML=header()+`<div class="layout"><nav><h4>Menú principal</h4>${navItems().map(([r,l])=>`<a href="#" class="${route===r?'active':''}" onclick="go('${r}')">${l}</a>`).join('')}<h4>Sesión</h4><a href="#" onclick="reset()">Restablecer datos demo</a></nav><main><div class="crumb">Inicio / ${esc((navItems().find(x=>x[0]===route)||['',''])[1])}</div>${body}</main></div>`}
+function go(r){route=r;render()}
+function salir(){session=null;route='inicio';render()}
+function reset(){if(confirm('¿Restablecer los datos de demostración?')){DB=seed();save();log('Restablecer datos','Sistema');render()}}
+function login(){
+ document.getElementById('app').innerHTML=`<div class="login-wrap"><div class="login"><h1>Campus Virtual</h1><p>Bienvenido al Campus Virtual. Ingrese con su código y contraseña.</p><label>Código de maestrando / usuario</label><input id="cod" value="MG-2026-014"><label>Contraseña</label><input id="cla" type="password" value="1234"><button onclick="entrar()">Iniciar sesión</button><div class="hint">Usuarios demo: MG-2026-014 (maestrando) · ADM-0003 (administrativo) · SOP-0001 (soporte). Contraseña: 1234</div></div></div>`;
+}
+function entrar(){
+ const u=DB.usuarios.find(x=>x.cod===document.getElementById('cod').value.trim().toUpperCase());
+ const c=document.getElementById('cla').value;
+ if(!u||u.clave!==c){toast('Credenciales inválidas');return}
+ if(u.estado==='Bloqueado'){toast('Cuenta bloqueada');return}
+ session={cod:u.cod,nombre:u.nombre,rol:u.rol};log('Inicio de sesión','Usuarios');route=u.rol==='Maestrando'?'inicio':u.rol==='Soporte'?'mesa':'panel';render();
+}
+function tabla(cols,rows){return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function cards(items){return `<div class="cards">${items.map(([k,v,m])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="m">${m}</div></div>`).join('')}</div>`}
+function render(){
+ if(!session){login();return}
+ const v={inicio:vInicio,horario:vHorario,pagos:vPagos,info:vInfo,notas:vNotas,asistencia:vAsistencia,plan:vPlan,situacion:vSituacion,tesis:vTesis,aula:vAula,matricula:vMatricula,tareas:vTareas,calificaciones:vCalificaciones,panel:vPanel,usuarios:vUsuarios,periodos:vPeriodos,gmat:vGmat,actas:vActas,gcursos:vGcursos,reportes:vReportes,auditoria:vAuditoria,mesa:vMesa,consulta:vConsulta}[route]||vInicio;
+ shell(v());
+}
+/* ---- VISTAS MAESTRANDO ---- */
+function vInicio(){const a=DB.cursos;
+ return `<h1>Panel del maestrando</h1><div class="sub">Código ${esc(session.cod)} · Ciclo II · Periodo 2026-2</div>
+ ${cards([['Asignaturas del ciclo',a.length,'5 matriculadas'],['Créditos del ciclo',a.reduce((s,c)=>s+c.cred,0),'Ciclo II'],['Créditos aprobados',15,'Ciclo I'],['Promedio acumulado','16.0','Escala 0–20']])}
+ <h2>Asignaturas matriculadas · Ciclo II</h2>${tabla(['Código','Asignatura','Modalidad','Créd.','Nota U1','Estado'],a.map(c=>[c.cod,c.nom,c.mod,c.cred,c.u1??'—','<span class="pill">En curso</span>']))}
+ <div class="grid2"><div class="box"><h2>Accesos directos</h2>${[['notas','Notas'],['horario','Horario'],['plan','Plan de estudios'],['pagos','Pagos']].map(([r,l])=>`<button class="sec" style="margin:4px" onclick="go('${r}')">${l}</button>`).join('')}</div><div class="box"><h2>Próximas sesiones</h2><p class="small">Jue 18:00–22:00 · A204 · Ética y Regulación de la IA (Virtual)</p><p class="small">Sáb 8:00–11:00 · A201 · Machine Learning I (Presencial)</p></div></div>
+ <div class="box"><h2>Anuncios</h2><p><b>Entrega del avance de investigación</b> — Subir el avance en PDF al aula virtual antes del 30 de noviembre de 2026.</p></div>`}
+function vHorario(){return `<h1>Horario de sesiones · Ciclo II</h1><div class="sub">Semana del 9 al 15 de noviembre de 2026 · Referencial</div>${tabla(['Día','Hora','Asignatura','Aula / Modalidad'],[['Jueves','18:00 – 22:00','A204 · Ética y Regulación de la IA','Virtual'],['Viernes','18:00 – 22:00','A204 · Caso de estudio','Virtual'],['Sábado','8:00 – 11:00','A201 · Machine Learning I','P-101'],['Sábado','11:15 – 14:15','A202 · Big Data','P-102'],['Sábado','15:00 – 18:00','A203 · Analítica Predictiva','Lab. Posgrado'],['Domingo','8:00 – 18:00','A201 / A202 / A203','P-101 / P-102 / Lab.']])}`}
+function vPagos(){return `<h1>Pensiones y pagos</h1><div class="sub">Periodo 2026-2 · Montos referenciales</div>${cards([['Cuotas pendientes',DB.pagos.filter(p=>p.est==='Pendiente').length,''],['Próximo vencimiento','30/11/2026',''],['Total pagado','S/ '+DB.pagos.filter(p=>p.est==='Pagado').reduce((s,p)=>s+p.imp,0),'']])}
+ ${tabla(['Concepto','Vencimiento / pago','Importe','Estado'],DB.pagos.map(p=>[p.con,p.f,'S/ '+p.imp.toFixed(2),`<span class="pill ${p.est==='Pendiente'?'warn':''}">${p.est}</span>`]))}
+ <p class="small" style="margin-top:10px">Los montos son referenciales, sujetos a la resolución del programa.</p>`}
+function vInfo(){return vInicio()}
+function vNotas(){const a=DB.cursos; const pp=(a.reduce((s,c)=>s+(c.u1||0)*c.cred,0)+ (a.filter(c=>c.u2).reduce((s,c)=>s+c.u2*c.cred,0)))/a.reduce((s,c)=>s+c.cred,0);
+ return `<h1>Notas · Periodo 2026-2</h1><div class="sub">Maestría en Inteligencia Artificial · Ciclo II</div>
+ ${cards([['Nº de cursos',a.length,''],['Créditos del ciclo',a.reduce((s,c)=>s+c.cred,0),''],['Promedio parcial',pp.toFixed(1),'Escala 0–20'],['Nota mínima aprobatoria',14,'']])}
+ <h2>Listado de calificaciones · Ciclo II</h2>${tabla(['Código','Asignatura','Créd.','Unidad 1','Unidad 2','Promedio','Estado'],a.map(c=>[c.cod,c.nom,c.cred,c.u1??'—',c.u2??'—',(c.u2?((c.u1+c.u2)/2).toFixed(1):(c.u1??'—')),'<span class="pill">En curso</span>']))}
+ <div class="box"><h2>Constancia de notas</h2><button class="sec" onclick="toast('Constancia generada (demo)')">Descargar ficha</button></div>`}
+function vAsistencia(){return `<h1>Asistencia por asignatura</h1>${cards([['Horas del curso',96,''],['Horas dictadas',48,''],['Horas asistidas',45,''],['Inasistencia','6.3 %','Máx. permitido 30 %']])}
+ <h2>Registro de asistencia · A201</h2>${tabla(['Fecha','Horario','Tema de la sesión','Estado'],[['15/08','Sáb 8:00–11:00','Introducción al aprendizaje automático','Asistió'],['16/08','Dom 8:00–11:00','Regresión lineal y logística','Asistió'],['22/08','Sáb 8:00–11:00','Evaluación de modelos','Asistió'],['23/08','Dom 8:00–11:00','Árboles de decisión','<span class="pill bad">Falta</span>'],['29/08','Sáb 8:00–11:00','Métodos de ensamble','Asistió']])}`}
+function vPlan(){return `<h1>Plan de estudios y avance</h1><div class="sub">Maestría en Inteligencia Artificial · 15 de 52 créditos aprobados (29 %)</div>
+ ${[['Ciclo I','APROBADO',[['A101','Fundamentos y Matemáticas para la IA','4','16'],['A102','Estadística y Probabilidad','4','17'],['A103','Algoritmos Bioinspirados','4','15'],['A104','Gestión de Datos y Gobernanza','3','16']]],['Ciclo II','EN CURSO',[['A201','Machine Learning I','4','—'],['A202','Big Data y Arquitecturas','4','—'],['A203','Analítica Predictiva','4','—'],['A204','Ética y Regulación de la IA','2','—'],['A205','Seminario de Investigación I','4','—']]],['Ciclo III','PENDIENTE',[['A301','Deep Learning','4','—'],['A302','Machine Learning II','4','—'],['A303','Visualización Avanzada','3','—'],['A304','PLN y LLMs','4','—'],['A305','Seminario de Investigación II','4','—']]]].map(([c,e,rows])=>`<h2>${c} · <span class="pill ${e==='APROBADO'?'':e==='EN CURSO'?'info':'warn'}">${e}</span></h2>${tabla(['Código','Asignatura','Créd.','Nota'],rows)}`).join('')}`}
+function vSituacion(){return `<h1>Situación académica y notas históricas</h1>${cards([['Promedio acumulado','16.0',''],['Créditos aprobados',15,''],['Condición','Regular',''],['Orden de mérito','—','']])}
+ <h2>Ciclo I · 2026-1 (CERRADO)</h2>${tabla(['Código','Asignatura','Créd.','Nota','Estado'],[['A101','Fundamentos y Matemáticas para la IA','4','16','Aprobado'],['A102','Estadística y Probabilidad','4','17','Aprobado'],['A103','Algoritmos Bioinspirados','4','15','Aprobado'],['A104','Gestión de Datos y Gobernanza','3','16','Aprobado']])}
+ <h2>Ciclo II · 2026-2 (EN CURSO)</h2>${tabla(['Código','Asignatura','Créd.','Nota','Estado'],DB.cursos.map(c=>[c.cod,c.nom,c.cred,c.u1??'—','En curso']))}`}
+function vTesis(){return `<h1>Investigación y grado académico</h1><div class="box"><p><b>Línea de investigación:</b> Por definir</p><p><b>Título provisional:</b> Por definir</p><p><b>Asesor:</b> Por designar</p></div>
+ <h2>Etapas para la obtención del grado</h2>${tabla(['N.º','Etapa','Estado','Referencia'],[['1','Seminario de Investigación I (A205)','En curso','2026-2'],['2','Seminario de Investigación II (A305)','Pendiente','Requiere A205'],['3','Inscripción del proyecto de tesis','Pendiente','—'],['4','Designación del asesor','Pendiente','—'],['5','Aprobación del proyecto','Pendiente','—'],['6','Informe final y revisión de jurados','Pendiente','—'],['7','Sustentación y obtención del grado','Pendiente','—']])}`}
+function vAula(){return `<h1>Aula virtual</h1><div class="sub">Mis cursos · 2026-2 · ${DB.cursos.length} cursos activos</div>
+ ${tabla(['Curso','Grupo / Modalidad','Acción'],DB.cursos.map(c=>[`${c.nom} · ${c.cod}`,`Grupo A · ${c.mod}`,`<button class="sec" onclick="go('tareas')">Ingresar</button>`]))}
+ <div class="box"><h2>Anuncios</h2><p><b>Caso de estudio: sesgo algorítmico</b> · A204 · Vigente hasta el 2 de diciembre de 2026.</p></div>
+ <div class="box"><h2>Fechas importantes</h2><p class="small">20 nov · Entrega del informe técnico · A204</p><p class="small">30 nov · Avance de investigación · A205</p></div>`}
+function vTareas(){return `<h1>Tareas</h1><div class="sub">A204 · Ética y Regulación de la Inteligencia Artificial · Unidad 1</div>
+ ${tabla(['Actividad','Unidad','Fecha límite','Estado','Nota'],[['Caso de estudio: sesgo algorítmico','U1','20/11/2026','<span class="pill warn">Pendiente</span>','—'],['Debate: responsabilidad (foro)','U1','12/11/2026','<span class="pill info">Entregada</span>','—'],['Informe de lectura 1','U1','30/10/2026','<span class="pill">Calificada</span>','17.00']])}
+ <div class="box"><label>Archivo de entrega</label><input type="file"><button style="margin-top:8px" onclick="toast('Entrega registrada (demo)')">Subir y entregar</button></div>`}
+function vCalificaciones(){return `<h1>Calificaciones · A204</h1><div class="box"><b>Unidad 1: 17.0</b><p class="small">Fórmula: (U1 + U2) / 2 · Nota no oficial</p></div>
+ ${tabla(['Evaluación','Peso','Nota'],[['Caso de estudio','50 %','17.00'],['Informe técnico','50 %','17.00']])}`}
+function vMatricula(){const m=DB.matricula;
+ const step=(n,t,st)=>`<span class="step ${st}">${n}. ${t}</span>`;
+ let body='';
+ if(!m.pago){body=`<div class="box"><b>Matrícula no habilitada.</b> La selección de asignaturas se habilita una vez registrado el pago de matrícula.</div>${tabla(['Concepto','Código','Importe','Estado'],[['Derecho de matrícula · Ciclo III','00001','S/ 400.00','<span class="pill warn">Pendiente</span>']])}<button onclick="pagar()" style="margin-top:10px">Verificar pago</button>`}
+ else if(!m.final){body=`<div class="box"><b>Matrícula habilitada.</b> Su pago fue verificado. Ya puede seleccionar las asignaturas del ciclo III.</div>
+ ${tabla(['Código','Curso','Sec.','Modalidad','Vacantes','Créd.','Acción'],[['A301','Deep Learning','A','Presencial','12',4,'<button class="sec" onclick="sel(\'A301\')">Matricular</button>'],['A302','Machine Learning II','A','Presencial','12',4,'<button class="sec" onclick="sel(\'A302\')">Matricular</button>'],['A303','Visualización Avanzada','A','Presencial','15',3,'<button class="sec" onclick="sel(\'A303\')">Matricular</button>'],['A304','PLN y LLMs','A','Presencial','10',4,'<button class="sec" onclick="sel(\'A304\')">Matricular</button>'],['A305','Seminario de Investigación II','A','Virtual','18',4,'<button class="sec" onclick="sel(\'A305\')">Matricular</button>']])}
+ <p class="small">Créditos seleccionados: ${m.sel.reduce((s,c)=>s+({A301:4,A302:4,A303:3,A304:4,A305:4}[c]||0),0)} · Cruces de horario: ninguno</p><button onclick="finalizar()" ${m.sel.length<5?'disabled':''}>Finalizar matrícula</button>`}
+ else{body=`<div class="box"><b>Estado de matrícula: CONFIRMADA</b><p class="small">Periodo 2027-1 · Ciclo III · 19 créditos</p></div>${tabla(['Código','Curso','Modalidad','Créditos'],m.sel.map(c=>[c,{A301:'Deep Learning',A302:'Machine Learning II',A303:'Visualización Avanzada',A304:'PLN y LLMs',A305:'Seminario de Investigación II'}[c],c==='A305'?'Virtual':'Presencial',{A301:4,A302:4,A303:3,A304:4,A305:4}[c]]))}<button class="sec" onclick="toast('Ficha generada (demo)')">Imprimir ficha de matrícula</button>`}
+ return `<h1>Matrícula · 2027-1</h1><div class="steps">${step(1,'Pago de matrícula',m.pago?'done':'on')}${step(2,'Habilitación',m.pago?'done':'')}${step(3,'Selección de asignaturas',m.final?'done':m.pago?'on':'')}${step(4,'Matrícula finalizada',m.final?'on':'')}</div>${body}`}
+function pagar(){DB.matricula.pago=true;save();log('Verificar pago de matrícula','Matrícula');toast('Pago verificado · matrícula habilitada');render()}
+function sel(c){const m=DB.matricula; if(m.sel.includes(c)){m.sel=m.sel.filter(x=>x!==c)}else{if(m.sel.length>=5){toast('Máximo 5 asignaturas (19 créditos)');return}m.sel.push(c)}save();toast('Selección actualizada');render()}
+function finalizar(){DB.matricula.final=true;save();log('Matrícula finalizada','Matrícula');toast('Matrícula confirmada');render()}
+/* ---- VISTAS ADMIN / SOPORTE ---- */
+function vPanel(){return `<h1>Panel general de administración</h1><div class="sub">ADESA · Administración y soporte · Rol: ${session.rol}</div>
+ ${cards([['Usuarios activos',DB.usuarios.filter(u=>u.estado==='Activo').length,''],['Matriculados 2026-2',42,''],['Tickets abiertos',DB.tickets.filter(t=>t.est!=='Resuelto').length,''],['Estado del sistema','Operativo','']])}
+ <h2>Estado de servicios</h2>${tabla(['Servicio','Estado'],[['Campus Virtual','<span class="pill">Operativo</span>'],['Matrícula','<span class="pill">Operativo</span>'],['Aula virtual','<span class="pill">Operativo</span>'],['Correo institucional','<span class="pill warn">Degradado</span>']])}
+ <h2>Actividad reciente</h2>${tabla(['Registro','Acción','Módulo'],DB.logs.slice(0,5).map(l=>[l.f,l.a,l.m]))}`}
+function vUsuarios(){return `<h1>Gestión de usuarios y roles</h1>${cards([['Maestrandos',DB.usuarios.filter(u=>u.rol==='Maestrando').length,''],['Docentes',DB.usuarios.filter(u=>u.rol==='Docente').length,''],['Administrativos',DB.usuarios.filter(u=>u.rol==='Administrativo').length,''],['Soporte',DB.usuarios.filter(u=>u.rol==='Soporte').length,'']])}
+ <h2>Nuevo usuario</h2><div class="box grid2"><div><label>Código</label><input id="nu_cod" placeholder="MG-2026-099"></div><div><label>Nombre</label><input id="nu_nom" placeholder="Apellidos, Nombres"></div><div><label>Rol</label><select id="nu_rol"><option>Maestrando</option><option>Docente</option><option>Administrativo</option><option>Soporte</option></select></div><div><label>Contraseña</label><input id="nu_cla" value="1234"></div><div style="grid-column:1/-1"><button onclick="addUser()">Crear usuario</button></div></div>
+ <h2>Usuarios del sistema</h2>${tabla(['Nombre','Código','Rol','Estado','Último acceso','Acciones'],DB.usuarios.map(u=>[u.nombre,u.cod,u.rol,`<span class="pill ${u.estado==='Bloqueado'?'bad':''}">${u.estado}</span>`,'Hoy',`<button class="sec" onclick="toggleUser('${u.cod}')">${u.estado==='Bloqueado'?'Activar':'Bloquear'}</button> <button class="warn" onclick="delUser('${u.cod}')">Eliminar</button>`]))}`}
+function addUser(){const c=document.getElementById('nu_cod').value.trim(),n=document.getElementById('nu_nom').value.trim();if(!c||!n){toast('Complete código y nombre');return}if(DB.usuarios.some(u=>u.cod===c)){toast('Código ya existe');return}DB.usuarios.push({cod:c,nombre:n,rol:document.getElementById('nu_rol').value,estado:'Activo',clave:document.getElementById('nu_cla').value});save();log('Crear usuario','Usuarios');toast('Usuario creado');render()}
+function toggleUser(c){const u=DB.usuarios.find(x=>x.cod===c);u.estado=u.estado==='Bloqueado'?'Activo':'Bloqueado';save();log('Cambiar estado de usuario','Usuarios');render()}
+function delUser(c){if(!confirm('¿Eliminar usuario '+c+'?'))return;DB.usuarios=DB.usuarios.filter(u=>u.cod!==c);save();log('Eliminar usuario','Usuarios');render()}
+function vPeriodos(){return `<h1>Periodos académicos y programa</h1>${tabla(['Periodo','Inicio','Fin','Estado'],DB.periodos.map(p=>[p.id,p.ini,p.fin,`<span class="pill ${p.est==='Vigente'?'':'info'}">${p.est}</span>`]))}<h2>Calendario · 2026-2</h2>${tabla(['Hito','Fecha'],[['Registro de notas · Unidad 1','Hasta 30/11/2026'],['Registro de notas · Unidad 2','Hasta 15/12/2026'],['Cierre de actas','22/12/2026'],['Matrícula 2027-1','18 – 29/01/2027']])}`}
+function vGmat(){return `<h1>Gestión de matrícula</h1>${cards([['Matriculados 2026-2',42,''],['Pago pendiente',5,''],['Matrículas observadas',2,''],['Vacantes disponibles',18,'']])}
+ <h2>Oferta y matrícula por asignatura</h2>${tabla(['Código','Asignatura','Docente','Cupo','Matric.','Vacantes','Estado'],DB.cursos.map(c=>[c.cod,c.nom,c.doc,25,22,3,'<span class="pill">Abierta</span>']))}`}
+function vActas(){return `<h1>Supervisión de actas, notas y asistencia</h1>${cards([['Cursos del periodo',DB.cursos.length,''],['Notas U1 registradas',prom()*100+' %',''],['Actas cerradas',4,''],['Solicitudes de reapertura',1,'']])}
+ <h2>Registro de notas y asistencia · Ciclo II</h2>${tabla(['Código','Docente','Notas U1','Notas U2','Asistencia','Acta','Acción'],DB.cursos.map(c=>[c.cod,c.doc,c.u1!==null?'100 %':'0 %',c.u2!==null?'100 %':'0 %',c.asist+' %','<span class="pill warn">Abierta</span>',`<button class="sec" onclick="editNota('${c.cod}')">Editar nota</button>`]))}
+ <div class="box" id="notaBox"></div>`}
+function editNota(cod){const c=DB.cursos.find(x=>x.cod===cod);document.getElementById('notaBox').innerHTML=`<b>${c.cod} · ${c.nom}</b><div class="grid2"><div><label>Unidad 1</label><input id="e_u1" value="${c.u1??''}"></div><div><label>Unidad 2</label><input id="e_u2" value="${c.u2??''}"></div></div><button onclick="saveNota('${cod}')" style="margin-top:8px">Guardar nota</button>`}
+function saveNota(cod){const c=DB.cursos.find(x=>x.cod===cod);c.u1=document.getElementById('e_u1').value?Number(document.getElementById('e_u1').value):null;c.u2=document.getElementById('e_u2').value?Number(document.getElementById('e_u2').value):null;save();log('Modificar nota','Notas');toast('Nota actualizada');render()}
+function vGcursos(){return `<h1>Cursos y aula virtual</h1>${tabla(['Código','Asignatura','Docente','Unid.','Materiales','Tareas','Estado'],DB.cursos.map(c=>[c.cod,c.nom,c.doc,2,7+DB.cursos.indexOf(c),2,'<span class="pill">Publicada</span>']))}
+ <div class="box"><h2>Plantilla de aula virtual</h2><p class="small">Estructura por unidades / por semanas · Permisos del docente · Subir materiales · Crear tareas y exámenes · Foros · Videoconferencias</p><button class="sec" onclick="toast('Plantilla guardada (demo)')">Guardar plantilla</button></div>`}
+function vReportes(){return `<h1>Reportes institucionales</h1><div class="box grid2"><div><label>Periodo</label><select><option>2026-2</option><option>2026-1</option></select></div><div><label>Ciclo</label><select><option>Todos los ciclos</option><option>Ciclo I</option><option>Ciclo II</option></select></div><div style="grid-column:1/-1"><button onclick="toast('Reporte generado (demo)')">Generar</button></div></div>
+ ${tabla(['Reporte','Formatos'],[['Matrícula por periodo','PDF · Excel'],['Nómina de maestrandos','PDF · Excel'],['Registro de notas','PDF · Excel'],['Asistencia por curso','PDF · Excel'],['Actas consolidadas','PDF · Excel'],['Uso del aula virtual','PDF · Excel']])}`}
+function vAuditoria(){return `<h1>Auditoría y parámetros del sistema</h1><h2>Registro de auditoría</h2>${tabla(['Fecha','Usuario','Acción','Módulo'],DB.logs.map(l=>[l.f,l.u,l.a,l.m]))}
+ <h2>Parámetros del sistema</h2>${tabla(['Parámetro','Valor'],[['Nota mínima aprobatoria','14'],['Máximo de inasistencia','30 %'],['Vigencia de contraseña','90 días'],['Intentos de acceso antes de bloquear','5']])}`}
+function vMesa(){return `<h1>Soporte técnico · Mesa de ayuda</h1>${cards([['Abiertos',DB.tickets.filter(t=>t.est==='Abierto').length,''],['En atención',DB.tickets.filter(t=>t.est==='En atencion').length,''],['Resueltos hoy',DB.tickets.filter(t=>t.est==='Resuelto').length,''],['Tiempo medio de respuesta','2.4 h','']])}
+ <div class="box"><label>Nuevo ticket · Asunto</label><input id="nt_as"><div class="grid2"><div><label>Categoría</label><select id="nt_cat"><option>Acceso</option><option>Matrícula</option><option>Notas</option><option>Aula virtual</option></select></div><div><label>Prioridad</label><select id="nt_pri"><option>Baja</option><option>Media</option><option>Alta</option></select></div></div><button style="margin-top:8px" onclick="addTicket()">Crear ticket</button></div>
+ <h2>Tickets de soporte</h2>${tabla(['N.º','Solicitante','Categoría','Asunto','Prioridad','Estado','Acción'],DB.tickets.map(t=>[t.n,t.sol,t.cat,t.as,`<span class="pill ${t.pri==='Alta'?'bad':'warn'}">${t.pri}</span>`,`<span class="pill ${t.est==='Resuelto'?'':'info'}">${t.est}</span>`,`<button class="sec" onclick="resolve('${t.n}')">${t.est==='Resuelto'?'Reabrir':'Marcar resuelto'}</button>`]))}`}
+function addTicket(){const a=document.getElementById('nt_as').value.trim();if(!a){toast('Ingrese el asunto');return}const n='T-0'+(150+DB.tickets.length);DB.tickets.unshift({n,sol:session.nombre,cat:document.getElementById('nt_cat').value,as:a,pri:document.getElementById('nt_pri').value,est:'Abierto'});save();log('Crear ticket','Mesa de ayuda');toast('Ticket creado');render()}
+function resolve(n){const t=DB.tickets.find(x=>x.n===n);t.est=t.est==='Resuelto'?'Abierto':'Resuelto';save();log('Cambiar estado de ticket','Mesa de ayuda');render()}
+function vConsulta(){return `<h1>Consulta de usuario</h1><div class="box"><label>Buscar usuario (código o nombre)</label><input id="busq" placeholder="MG-2026-022"><button style="margin-top:8px" onclick="buscar()">Buscar</button></div><div id="res"></div>`}
+function buscar(){const q=document.getElementById('busq').value.trim().toUpperCase();const u=DB.usuarios.find(x=>x.cod.includes(q)||x.nombre.toUpperCase().includes(q));if(!u){document.getElementById('res').innerHTML='<p class="small">No se encontró usuario.</p>';return}document.getElementById('res').innerHTML=`<div class="box"><h2>Cuenta del usuario</h2>${tabla(['Campo','Valor'],[['Nombre',u.nombre],['Código',u.cod],['Rol',u.rol],['Estado',u.estado],['Intentos fallidos',u.estado==='Bloqueado'?5:0]])}<button class="sec" onclick="toggleUser('${u.cod}')">${u.estado==='Bloqueado'?'Desbloquear cuenta':'Bloquear cuenta'}</button></div>`}
+render();
+</script>
+</body>
+</html>
