@@ -1,7 +1,3 @@
--- ============================================================
--- PROTOTIPO DE SISTEMA ACADEMICO - UPG FIS / UNCP
--- Base de datos relacional (MySQL / MariaDB)
--- ============================================================
 CREATE DATABASE IF NOT EXISTS upg_fis_academico
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE upg_fis_academico;
@@ -180,7 +176,6 @@ INSERT INTO parametros VALUES
  ('nota_minima_aprobatoria','14'),('maximo_inasistencia','30 %'),
  ('vigencia_contrasena','90 dias'),('intentos_bloqueo','5');
 
--- Indices de apoyo
 CREATE INDEX idx_mat_usuario ON matriculas(usuario_codigo);
 CREATE INDEX idx_notas_curso ON notas(curso_codigo);
 CREATE INDEX idx_tickets_estado ON tickets(estado);

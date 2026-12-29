@@ -9,36 +9,31 @@
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B2433;font-size:13px;background:#EEF2F7}
 *{box-sizing:border-box}p{margin:0}
 .app{width:100%;min-height:100vh;display:flex;flex-direction:column;background:#EEF2F7}
-.hd{height:60px;background:#1B365D;border-bottom:3px solid #D4AF37;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;flex:none}
-.br{display:flex;align-items:center;gap:14px}.br img{width:38px;height:38px;background:#fff;padding:2px;border-radius:2px}
-.br b{display:block;font-size:14px;letter-spacing:.06em;font-weight:600}.br span{font-size:11.5px;color:#C5D3EA}
-.us{text-align:right;font-size:12.5px;font-weight:600}.us span{display:block;font-weight:400;color:#C5D3EA;font-size:11.5px}
-.bd{display:flex;flex:1 0 auto;min-height:0}.sb{width:224px;background:#fff;border-right:1px solid #D5DBE5;padding:12px 0;flex:none}
-.ni{display:flex;align-items:center;gap:12px;height:42px;padding:0 20px;color:#3C4859;text-decoration:none;font-weight:500;border-left:3px solid transparent;cursor:pointer}
-.ni.on{background:#E9EFF8;color:#1B365D;font-weight:600;border-left-color:#1B365D}.ni.off{opacity:.45;pointer-events:none}.ni.ok{color:#fff}
+.hd{height:60px;background:#fff;border-bottom:3px solid #D4AF37;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#1B365D;flex:none;box-shadow:0 2px 8px rgba(27,54,93,.08)}
+.br{display:flex;align-items:center;gap:14px}.br img{width:auto;height:44px;background:none;padding:0;border-radius:0}
+.br b{display:block;font-size:14px;letter-spacing:.06em;font-weight:600;color:#1B365D}.br span{font-size:11.5px;color:#596579}
+.us{text-align:right;font-size:12.5px;font-weight:600;color:#1B365D}.us span{display:block;font-weight:400;color:#596579;font-size:11.5px}
+.bd{display:flex;flex:1 0 auto;min-height:0}.sb{width:224px;background:#1B365D;border-right:0;padding:12px 0;flex:none}
+.ni{display:flex;align-items:center;gap:12px;height:42px;padding:0 20px;color:#C9D5E8;text-decoration:none;font-weight:500;border-left:3px solid transparent;cursor:pointer}
+.ni.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-left-color:#D4AF37}.ni.off{opacity:.45;pointer-events:none}.ni.ok{color:#fff}
 .mn{flex:1;padding:22px 28px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .bc{font-size:11.5px;color:#596579}h1{margin:2px 0 0;font-size:21px;font-weight:600;color:#1B365D}
-.pn{background:#fff;border:1px solid #D5DBE5;border-radius:3px}.ph{padding:11px 16px;border-bottom:1px solid #D5DBE5;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#1B365D;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn{background:#fff;border:1px solid #E1E8F0;border-radius:8px;box-shadow:0 1px 2px rgba(27,54,93,.06),0 6px 18px rgba(27,54,93,.07)}.ph{padding:11px 16px;border-bottom:1px solid #E6ECF3;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#1B365D;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pb{padding:4px 16px 12px}.mu{color:#596579}
 table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;font-weight:600;color:#596579;padding:9px 8px;border-bottom:1px solid #D5DBE5}td{padding:10px 8px;border-bottom:1px solid #E8ECF2}tr:last-child td{border-bottom:0}
-.r{text-align:right}.k{font-size:24px;font-weight:600;color:#1B365D;margin-top:2px}.sm{display:grid;grid-template-columns:repeat(4,1fr)}.sm>div{padding:14px 18px;border-left:1px solid #D5DBE5}.sm>div:first-child{border-left:0}
-.bt{border:1px solid #1B365D;color:#1B365D;background:#fff;border-radius:2px;padding:5px 12px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
-.bp{border:1px solid #1B365D;color:#fff;background:#1B365D;border-radius:2px;padding:6px 14px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.r{text-align:right}.k{font-size:24px;font-weight:600;color:#1B365D;margin-top:2px}.sm{display:grid;grid-template-columns:repeat(4,1fr)}.sm>div{padding:14px 18px;border-left:1px solid #E6ECF3}.sm>div:first-child{border-left:0}
+.bt{border:1px solid #B9C6D8;color:#1B365D;background:#fff;border-radius:6px;padding:5px 12px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.bp{border:1px solid #00875A;color:#fff;background:#00875A;border-radius:6px;padding:6px 14px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
 .bp:disabled{opacity:.45;cursor:not-allowed}.bt:hover{background:#F4F7FC}.bp:not(:disabled):hover{filter:brightness(1.08)}
-.bg{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:2px;background:#E9EFF8;color:#1B365D}.wn{background:#FBF3D5;color:#6B4E00}
+.bg{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:#E1F3EA;color:#05603F;white-space:nowrap}.bg.wn{background:#FAF0CC;color:#6B5200}
 .bar{height:6px;background:#E3E8F0;border-radius:1px}.bar i{display:block;height:100%;background:#00875A}.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 28px;padding:14px 16px}.dl span{display:block;font-size:11px;color:#596579;text-transform:uppercase;letter-spacing:.05em}.dl b{font-weight:600}
 .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#D5DBE5;border-top:1px solid #D5DBE5}.tl a{background:#fff;padding:16px 8px;text-align:center;color:#1B365D;font-weight:600;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}.tl a:hover{background:#F4F7FC}
 .ft{margin-top:auto;font-size:11px;color:#596579;border-top:1px solid #D5DBE5;padding-top:8px}.sec{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#596579;margin:0 0 -6px}
 .inp{width:100%;height:44px;border:1px solid #B9C3D3;border-radius:2px;padding:0 12px;font:14px 'IBM Plex Sans',sans-serif;background:#F4F7FC}.lb{display:block;font-size:12px;font-weight:600;color:#1B365D;margin:0 0 6px}
 .tile{width:170px;height:150px;border:1px solid #C5CEDC;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#1B365D;text-decoration:none;font-weight:600;font-size:14px;text-align:center;cursor:pointer}.tile small{font-weight:400;color:#596579;font-size:11.5px;padding:0 10px}
-.sub a{display:block;padding:8px 20px 8px 53px;font-size:12.5px;color:#3C4859;text-decoration:none}.sub a.on{font-weight:600;color:#1B365D;background:#F1F5FB}
-body{background:#EEF2F7}.hd{background:#fff;color:#1B365D;border-bottom:3px solid #D4AF37;box-shadow:0 2px 8px rgba(27,54,93,.08)}.br b{color:#1B365D}.br span{color:#596579}.us{color:#1B365D}.us span{color:#596579}.br img{width:auto;height:44px;background:none;padding:0;border-radius:0}
-.sb{background:#1B365D;border-right:0}.ni{color:#C9D5E8}.ni.on{background:rgba(255,255,255,.1);color:#fff;border-left-color:#D4AF37}.sub a{color:#C9D5E8}.sub a.on{color:#fff;background:rgba(255,255,255,.08)}.sub a:hover{color:#fff}
-.pn{border:1px solid #E1E8F0;border-radius:8px;box-shadow:0 1px 2px rgba(27,54,93,.06),0 6px 18px rgba(27,54,93,.07)}.ph{border-bottom:1px solid #E6ECF3}
-.bp{background:#00875A;border-color:#00875A;border-radius:6px}.bt{color:#1B365D;border-color:#B9C6D8;border-radius:6px}
-.bg{background:#E1F3EA;color:#05603F;border-radius:99px;padding:2px 9px;white-space:nowrap}.bg.wn{background:#FAF0CC;color:#6B5200}.bar i{background:#00875A}.sm>div{border-left-color:#E6ECF3}.ev{display:inline-block;margin:0 6px 4px 0}
-.hd .br b{color:#1B365D}.hd .br span{color:#596579}.hd .us{color:#1B365D}.hd .us span{color:#596579}
-select{font-family:'IBM Plex Sans',sans-serif}button,input,select{font-family:'IBM Plex Sans',sans-serif}a{color:#1B365D}
+.sub a{display:block;padding:8px 20px 8px 53px;font-size:12.5px;color:#C9D5E8;text-decoration:none}.sub a.on{font-weight:600;color:#fff;background:rgba(255,255,255,.08)}.sub a:hover{color:#fff}
+.ev{display:inline-block;margin:0 6px 4px 0}
+button,input,select{font-family:'IBM Plex Sans',sans-serif}a{color:#1B365D}
 .side-extra{margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
 .toast{position:fixed;right:18px;bottom:18px;background:#1B365D;color:#fff;padding:11px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(27,54,93,.3);display:none;z-index:99;font-size:13px;font-weight:500;border-left:3px solid #00875A}
 .rowsel{background:#F4F7FC}
@@ -49,8 +44,6 @@ select{font-family:'IBM Plex Sans',sans-serif}button,input,select{font-family:'I
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script>
-/* Prototipo funcional de demostracion - UPG-FIS / UNCP
-   Diseno alineado a los mockups (Anexo 7). Datos en localStorage; backend PHP/MySQL en ../backend. */
 const KEY='upg_fis_demo_v4';
 const seed=()=>({
  usuarios:[
@@ -95,7 +88,8 @@ const seed=()=>({
 });
 let DB=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
 let session=null,route='inicio';
-let ui={selTicket:'T-0148',newTicket:false,newUser:false,editUser:null,consultado:'MG-2026-022',qConsulta:'',consultaNoEncontrado:null};
+const uiInicial=()=>({selTicket:'T-0148',newTicket:false,newUser:false,editUser:null,consultado:'MG-2026-022',qConsulta:'',consultaNoEncontrado:null});
+let ui=uiInicial();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)};
@@ -104,8 +98,14 @@ const log=(a,m)=>{DB.logs.unshift({f:nowFmt(),u:session?session.nombre:'Sistema'
 const ft=()=>'<footer class="ft">© 2026 Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas · Escuela de Posgrado</footer>';
 const main=inner=>`<main class="mn">${inner}${ft()}</main>`;
 const ico=(p,sz)=>`<svg width="${sz||18}" height="${sz||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sz?'1.7':'1.8'}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"></path></svg>`;
+const tieneU2=c=>c.u2!==null&&c.u2!==undefined;
+const rolInicio=rol=>rol==='Maestrando'?'inicio':rol==='Soporte'?'mesa':'panel';
+function normalizar(r){
+ if(r==='info') return 'notas';
+ if(r==='matricula') return DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
+ return r;
+}
 
-/* ---------- Navegacion / estructura ---------- */
 const MEST_NAV=[
  ['inicio','Inicio','M3 11l9-8 9 8M5 10v10h14V10'],
  ['horario','Horario de clases','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
@@ -181,15 +181,10 @@ function sideMat(){
  ${it(route==='mat_fin','Matrícula finalizada','M14 3H7v18h10V6zM9 12h6M9 16h6',`go('mat_fin')`,m.final)}
  ${it(false,'Volver al portal','M15 5l-7 7 7 7',`go('modulos')`,true)}</nav>`;
 }
-function go(r){
- if(r==='info') r='notas';
- if(r==='matricula') r=DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
- route=r;render();
-}
-function salir(){session=null;route='inicio';ui.newTicket=false;ui.newUser=false;ui.editUser=null;render()}
-function reset(){if(confirm('¿Restablecer los datos de demostración?')){DB=seed();save();log('Restablecer datos','Sistema');ui={selTicket:'T-0148',newTicket:false,newUser:false,editUser:null,consultado:'MG-2026-022',qConsulta:'',consultaNoEncontrado:null};render()}}
+function go(r){route=normalizar(r);render()}
+function salir(){session=null;route='inicio';ui=uiInicial();render()}
+function reset(){if(confirm('¿Restablecer los datos de demostración?')){DB=seed();save();log('Restablecer datos','Sistema');ui=uiInicial();render()}}
 
-/* ---------- Login ---------- */
 function vLogin(){
  document.getElementById('app').innerHTML=`<div class="app">
  <header style="height:60px;background:#fff;border-bottom:1px solid #D5DBE5;display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex:none"><div class="br" style="color:#1B365D"><img src="assets/logo-fis.png" alt="Logo FIS" style="background:#fff"><div><b style="color:#1B365D">UNCP · ESCUELA DE POSGRADO</b><span style="color:#596579">Facultad de Ingeniería de Sistemas</span></div></div><nav style="display:flex;gap:26px" aria-label="Enlaces"><a href="javascript:;" onclick="toast('Enlace institucional (demo)')" style="color:#1B365D;text-decoration:none;font-weight:500;font-size:12.5px">Seguimiento de trámites</a><a href="javascript:;" onclick="toast('Enlace institucional (demo)')" style="color:#1B365D;text-decoration:none;font-weight:500;font-size:12.5px">Registro de usuario externo</a><a href="javascript:;" onclick="toast('Recuperación de contraseña disponible en la versión completa')" style="color:#1B365D;text-decoration:none;font-weight:500;font-size:12.5px">Recuperar contraseña</a><a href="javascript:;" onclick="toast('Manual del maestrando disponible en docs/MANUAL_USUARIO.md')" style="color:#1B365D;text-decoration:none;font-weight:500;font-size:12.5px">Manual del maestrando</a></nav></header>
@@ -218,11 +213,10 @@ function entrar(){
  if(u.estado==='Inactivo'){toast('Cuenta inactiva');return}
  session={cod:u.cod,nombre:u.nombre,rol:u.rol};
  log('Inicio de sesión','Usuarios');
- route=u.rol==='Maestrando'?'inicio':u.rol==='Soporte'?'mesa':'panel';
+ route=rolInicio(u.rol);
  render();
 }
 
-/* ---------- Vistas maestrando ---------- */
 function vModulos(){
  return main(`<div><p class="bc">Inicio / Aula virtual</p><h1>Portal de módulos</h1></div><div><h1>Bienvenida, Andrea</h1><p class="mu" style="margin-top:4px">Seleccione el módulo al que desea ingresar.</p></div>
  <div style="display:flex;gap:18px;flex-wrap:wrap">
@@ -281,8 +275,9 @@ function vPagos(){
 function vNotas(){
  const cs=DB.cursos;
  const sumCred=cs.reduce((s,c)=>s+c.cred,0);
- const pp=cs.reduce((s,c)=>s+((c.u2!==null&&c.u2!==undefined?(c.u1+c.u2)/2:c.u1)||0)*c.cred,0)/sumCred;
- const rows=cs.map(c=>{const pr=c.u2!==null&&c.u2!==undefined?(c.u1+c.u2)/2:c.u1;return `<tr><td>${c.cod}</td><td>${esc(c.nom)}</td><td class="r">${c.cred}</td><td class="r">${c.u1.toFixed(1)}</td><td class="r">${c.u2!==null&&c.u2!==undefined?c.u2.toFixed(1):'—'}</td><td class="r"><b>${pr.toFixed(1)}</b></td><td class="r"><span class="bg wn">En curso</span></td></tr>`}).join('');
+ const nota=c=>tieneU2(c)?(c.u1+c.u2)/2:c.u1;
+ const pp=cs.reduce((s,c)=>s+(nota(c)||0)*c.cred,0)/sumCred;
+ const rows=cs.map(c=>`<tr><td>${c.cod}</td><td>${esc(c.nom)}</td><td class="r">${c.cred}</td><td class="r">${c.u1.toFixed(1)}</td><td class="r">${tieneU2(c)?c.u2.toFixed(1):'—'}</td><td class="r"><b>${nota(c).toFixed(1)}</b></td><td class="r"><span class="bg wn">En curso</span></td></tr>`).join('');
  const faltas=DB.cursos.map(c=>`<tr><td>${c.cod}</td><td class="r">${Math.round(c.falta/100*48)} h</td><td style="width:34%"><div class="bar"><i style="width:${(c.falta/30*100).toFixed(1)}%;background:#00875A"></i></div></td><td class="r">${c.falta.toFixed(1)} %</td></tr>`).join('');
  return main(`<div><p class="bc">Inicio / Información académica / Notas</p><h1>Notas · Periodo 2026-2</h1></div>
  <div class="pn"><div class="ph">Información del maestrando<span><select aria-label="Periodo" style="font:12px 'IBM Plex Sans',sans-serif;padding:4px 8px;border:1px solid #B9C3D3;border-radius:2px;background:#fff"><option>Periodo 2026-2</option><option>Periodo 2026-1</option></select> <button class="bt" onclick="toast('Constancia de notas generada (demo)')">Constancia de notas</button> <button class="bp" onclick="toast('Ficha descargada (demo)')">Descargar ficha</button></span></div><div class="dl" style="grid-template-columns:repeat(3,1fr)"><div><span>Maestrando</span><b>${esc(session.nombre)}</b></div><div><span>Código</span><b>${esc(session.cod)}</b></div><div><span>Programa</span><b>Maestría en Inteligencia Artificial</b></div><div><span>Ciclo</span><b>II</b></div><div><span>Nº de cursos</span><b>${cs.length}</b></div><div><span>Créditos del ciclo</span><b>${sumCred}</b></div><div><span>Promedio ponderado del ciclo (parcial)</span><b>${pp.toFixed(1)}</b></div><div><span>Promedio ponderado acumulado</span><b>16.0</b></div><div><span>Orden de mérito</span><b>—</b></div></div></div>
@@ -335,7 +330,6 @@ function vTramites(){
  <div class="pn" style="padding:12px 16px"><b>Mesa de partes virtual</b><p class="mu" style="margin-top:4px">Los trámites se ingresan por la mesa de partes virtual de la UPG-FIS; el Portal del Maestrando muestra el estado referencial de cada solicitud.</p></div>`);
 }
 
-/* ---------- Aula virtual ---------- */
 function vAvCursos(){
  const rows=DB.cursos.map(c=>`<tr><td><b>${esc(c.nom)}</b> · ${c.cod}<br><span class="mu">Grupo A · Maestría en Inteligencia Artificial · ${c.mod}</span></td><td class="r"><button class="bp" onclick="go('av_resumen')">Ingresar</button></td></tr>`).join('');
  return main(`<div><p class="bc">Inicio / Aula virtual</p><h1>Cursos</h1></div>
@@ -383,7 +377,6 @@ function vAvCalif(){
  </div>`);
 }
 
-/* ---------- Matricula ---------- */
 function matSteps(active){
  const steps=[['Pago de matrícula'],['Habilitación'],['Selección de asignaturas'],['Matrícula finalizada']];
  return `<div class="pn sm">${steps.map((s,i)=>`<div style="${i+1===active?'background:#E9EFF8':''}"><span class="mu">Paso ${i+1}${i+1<active?' · completado':''}</span><div style="font-weight:600;font-size:15px;margin-top:4px">${s[0]}</div></div>`).join('')}</div>`;
@@ -442,7 +435,6 @@ function pagar(){DB.matricula.pago=true;save();log('Verificar pago de matrícula
 function sel(cod){const m=DB.matricula;if(m.sel.includes(cod)){m.sel=m.sel.filter(x=>x!==cod)}else{if(m.sel.length>=5){toast('Máximo 5 asignaturas (19 créditos)');return}m.sel.push(cod)}save();render()}
 function finalizar(){DB.matricula.final=true;save();log('Matrícula finalizada','Matrícula');toast('Matrícula confirmada');route='mat_fin';render()}
 
-/* ---------- Administracion / Soporte ---------- */
 function vPanel(){
  const activos=DB.usuarios.filter(u=>u.estado==='Activo').length;
  const abiertos=DB.tickets.filter(t=>t.est!=='Resuelto').length;
@@ -518,7 +510,7 @@ function vGmat(){
 function vActas(){
  const cs=DB.cursos;
  const pct=(v,click)=>`<div style="display:flex;align-items:center;gap:8px;${click?'cursor:pointer':''}" ${click?`onclick="${click}" title="Editar nota U1"`:''}><div class="bar" style="width:90px"><i style="width:${v}%"></i></div>${v} %</div>`;
- const rows=cs.map(c=>`<tr><td>${c.cod}</td><td>${c.doc}</td><td>${pct(c.u1!==null&&c.u1!==undefined?100:0,`editNota('${c.cod}')`)}</td><td>${pct(c.u2!==null&&c.u2!==undefined?100:0)}</td><td>${pct(c.asist)}</td><td><span class="bg ${c.acta==='Cerrada'?'':'wn'}">${c.acta||'Abierta'}</span></td><td><button class="bt" onclick="toggleActa('${c.cod}')">${c.acta==='Cerrada'?'Reabrir acta':'Cerrar acta'}</button></td></tr>`).join('');
+ const rows=cs.map(c=>`<tr><td>${c.cod}</td><td>${c.doc}</td><td>${pct(c.u1!==null&&c.u1!==undefined?100:0,`editNota('${c.cod}')`)}</td><td>${pct(tieneU2(c)?100:0)}</td><td>${pct(c.asist)}</td><td><span class="bg ${c.acta==='Cerrada'?'':'wn'}">${c.acta||'Abierta'}</span></td><td><button class="bt" onclick="toggleActa('${c.cod}')">${c.acta==='Cerrada'?'Reabrir acta':'Cerrar acta'}</button></td></tr>`).join('');
  const cerradas=cs.filter(c=>c.acta==='Cerrada').length;
  const u1p=Math.round(cs.filter(c=>c.u1!==null&&c.u1!==undefined).length/cs.length*100);
  return main(`<div><p class="bc">Inicio / Actas y notas</p><h1>Supervisión de actas, notas y asistencia</h1></div>
@@ -577,7 +569,7 @@ function ticketActual(){return DB.tickets.find(t=>t.n===ui.selTicket)||DB.ticket
 function vMesa(){
  const tks=DB.tickets;
  const kAb=tks.filter(t=>t.est==='Abierto').length,kAt=tks.filter(t=>t.est==='En atención').length,kRe=tks.filter(t=>t.est==='Resuelto').length;
- const rows=tks.map(t=>`<tr class="${t.n===ui.selTicket?'rowsel':''}" style="cursor:pointer" onclick="ui.selTicket='${t.n}';render()"><td>${t.n}</td><td>${esc(t.sol)}</td><td>${t.cat}</td><td>${esc(t.as)}</td><td><span class="bg ${t.pri==='Alta'?'wn':''}">${t.pri}</span></td><td><span class="bg ${t.est==='Resuelto'?'':'wn'}">${t.est}</span></td></tr>`).join('');
+ const rows=tks.map(filaTicket).join('');
  const t=ticketActual();
  const conv=(t.n==='T-0148')?'<p class="mu">Condor Ramos, Pedro · 17/11/2026 09:40</p><p style="margin:8px 0 14px">Mi cuenta aparece bloqueada desde ayer.</p><p class="mu">Soporte FIS · 10:02</p><p style="margin:8px 0 14px">Se verificó la cuenta. Se restablecerá la clave.</p>':`<p class="mu">${esc(t.sol)} · ${t.cat} · Prioridad ${t.pri.toLowerCase()}</p><p style="margin:8px 0 14px">${esc(t.as)}</p>`;
  const nuevo=ui.newTicket?`<div class="pn"><div class="ph">Nuevo ticket</div><div style="padding:14px 16px"><label class="lb" for="nt_as">Asunto</label><input id="nt_as" class="inp" style="height:38px;font-size:13px;margin-bottom:12px" placeholder="Describa brevemente el problema"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px"><div><label class="lb" for="nt_cat">Categoría</label><select id="nt_cat" class="inp" style="height:38px;font-size:13px;padding:0 8px"><option>Acceso</option><option>Matrícula</option><option>Notas</option><option>Aula virtual</option></select></div><div><label class="lb" for="nt_pri">Prioridad</label><select id="nt_pri" class="inp" style="height:38px;font-size:13px;padding:0 8px"><option>Baja</option><option>Media</option><option selected>Alta</option></select></div></div><div style="margin-top:12px;display:flex;gap:8px"><button class="bp" onclick="addTicket()">Crear ticket</button><button class="bt" onclick="ui.newTicket=false;render()">Cancelar</button></div></div></div>`:'';
@@ -630,7 +622,6 @@ function buscar(){
  render();
 }
 
-/* ---------- Render principal ---------- */
 function render(){
  if(!session){vLogin();return}
  const adm=session.rol!=='Maestrando';
@@ -653,9 +644,7 @@ function render(){
   const u=DB.usuarios.find(x=>x.cod===cod);
   if(u&&u.estado==='Activo'){
    session={cod:u.cod,nombre:u.nombre,rol:u.rol};
-   route=p.get('r')||(u.rol==='Maestrando'?'inicio':u.rol==='Soporte'?'mesa':'panel');
-   if(route==='info') route='notas';
-   if(route==='matricula') route=DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
+   route=normalizar(p.get('r')||rolInicio(u.rol));
   }
  }
 })();

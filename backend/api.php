@@ -1,20 +1,12 @@
 <?php
 require __DIR__ . '/config.php';
 $method = $_SERVER['REQUEST_METHOD'];
-$path = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-$path = preg_replace('#^.*/api\.php/?#', '', $path);
-$parts = explode('/', trim($path, '/'));
-$resource = $parts[0] ?? '';
-$id = $parts[1] ?? null;
-if ($resource === '') {
-  $qs = $_SERVER['QUERY_STRING'] ?? '';
-  if ($qs !== '') {
-    $first = explode('&', $qs)[0];
-    $segs = explode('/', explode('=', $first)[0]);
-    $resource = $segs[0];
-    $id = $id ?? ($segs[1] ?? null);
-  }
+$uri = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
+$route = preg_replace('#^.*/api\.php/?#', '', $uri);
+if ($route === '') {
+  $route = explode('=', explode('&', $_SERVER['QUERY_STRING'] ?? '')[0])[0];
 }
+[$resource, $id] = array_pad(explode('/', $route), 2, null);
 $b = body();
 $codigo = $b['codigo'] ?? $_GET['codigo'] ?? 'MG-2026-014';
 

@@ -67,7 +67,6 @@ tr:last-child td{border-bottom:0}
 .cols-main{display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
 .col-left,.col-right{display:flex;flex-direction:column;gap:18px;min-width:0}
 
-/* Login */
 .login-page{width:100%;min-height:100vh;display:flex;flex-direction:column;background:#EEF2F7}
 .login-hd{background:#fff;border-bottom:1px solid #D5DBE5;box-shadow:none;padding:0 28px}
 .login-links{display:flex;gap:26px}

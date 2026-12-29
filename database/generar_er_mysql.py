@@ -1,15 +1,6 @@
-# -*- coding: utf-8 -*-
-"""Genera el diagrama entidad-relacion desde la base MySQL/MariaDB activa.
-
-Lee tablas, columnas, indices y claves foraneas de information_schema y dibuja
-el diagrama ER en database/ER_Diagrama_upg_fis_academico.png.
-
-Uso: python database/generar_er_mysql.py [--port 3307] [--db upg_fis_academico]
-"""
 import argparse
 import os
 import subprocess
-import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -188,7 +179,6 @@ EDGES = [
     ('cursos', 'ciclo', 'plan_estudios', 'id', (1940, 760), (2130, 700)),
 ]
 
-# Posiciones de etiquetas por arista: (1, N, nombre FK)
 EDGE_LABELS = [
     ((322, 342, 'lm'), (322, 454, 'lm'), (322, 403, 'lm')),
     ((568, 524, 'lm'), (740, 456, 'rm'), (650, 486, 'mm')),
@@ -204,9 +194,8 @@ EDGE_LABELS = [
 ]
 
 
-def draw_edges(d, meta, box, fi, fnum):
-    fkl = [e for e in meta['fk_list']]
-    actual = {(c[0], c[1], c[2], c[3]) for c in fkl}
+def draw_edges(d, meta, fi, fnum):
+    actual = set(meta['fk_list'])
     for (child, ccol, parent, pcol, cpt, ppt), labs in zip(EDGES, EDGE_LABELS):
         key = (child, ccol, parent, pcol)
         if key not in actual:
@@ -256,13 +245,11 @@ def main():
         meta['version'].split('-')[0], meta['engine'], meta['collation']),
         font=fsub, fill=COL['muted'], anchor='mm')
 
-    draw_edges(d, meta, box, fi, fnum)
+    draw_edges(d, meta, fi, fnum)
     draw_tables(d, meta, box, fhead, fr, fi, ftype, fbadge)
 
-    # Nota de entidades independientes
     d.text((2110, 872), 'Entidades independientes (sin clave for\u00e1nea)', font=fi, fill=COL['muted'], anchor='lm')
 
-    # Leyenda
     lx0, ly0, lx1, ly1 = 2700, 180, 3185, 760
     d.rounded_rectangle((lx0, ly0, lx1, ly1), radius=14, fill=COL['legend_bg'], outline=COL['header'], width=2)
     d.text((lx0 + 26, ly0 + 42), 'Leyenda', font=flegb, fill=COL['title'], anchor='lm')
@@ -293,7 +280,6 @@ def main():
         d.text((lx0 + 28, y), t, font=fleg if len(t) < 34 else font('DejaVuSans.ttf', 19), fill=COL['ink'] if t[0].isdigit() else COL['muted'], anchor='lm')
         y += 38
 
-    # Pie
     d.text((W / 2, 2098),
            'Diagrama generado autom\u00e1ticamente desde la base de datos activa (information_schema.COLUMNS, STATISTICS, KEY_COLUMN_USAGE y REFERENTIAL_CONSTRAINTS). El detalle de atributos, tipos y reglas de negocio (RN-01 a RN-07) se presenta en las secciones 7 y 8 del documento.',
            font=ffoot, fill=COL['muted'], anchor='mm')

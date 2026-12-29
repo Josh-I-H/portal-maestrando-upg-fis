@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import logo from '../assets/logo-fis.png'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost/upg_fis/backend/api.php'
@@ -69,7 +69,7 @@ function Login({ onLogin }) {
       const j = await r.json()
       if (j.data) { onLogin(j.data) }
       else { const msg = j.error || 'No se pudo ingresar'; setError(msg); alert(msg) }
-    } catch (err) {
+    } catch {
       const msg = 'No se pudo conectar con la API PHP/MySQL'
       setError(msg); alert(msg)
     } finally { setLoading(false) }
@@ -125,7 +125,6 @@ function Login({ onLogin }) {
 }
 
 function Panel({ sesion, onSalir }) {
-  const [route, setRoute] = useState('inicio')
   const [matriculas, setMatriculas] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -140,14 +139,12 @@ function Panel({ sesion, onSalir }) {
   }, [sesion.codigo])
 
   const totalCred = matriculas.reduce((s, m) => s + (+m.creditos || 0), 0)
-  const activa = NAV.find(n => n[0] === route)
-  const condicion = sesion.estado === 'Activo' ? 'Regular' : (sesion.estado || 'Regular')
+  const condicion = sesion.estado === 'Activo' ? 'Regular' : sesion.estado
   const abrirDemo = (r) => {
     window.location.href = './index.html?u=' + encodeURIComponent(sesion.codigo) + '&r=' + encodeURIComponent(r)
   }
   const irA = (r) => {
-    if (r === 'inicio') setRoute('inicio')
-    else abrirDemo(r === 'academica' ? 'notas' : r)
+    if (r !== 'inicio') abrirDemo(r === 'academica' ? 'notas' : r)
   }
 
   return (
@@ -168,7 +165,7 @@ function Panel({ sesion, onSalir }) {
       <div className="bd">
         <nav className="sb" aria-label="Menú principal">
           {NAV.map(([r, label, p]) => (
-            <a key={r} href={`#${r}`} className={`ni ${route === r ? 'on' : ''}`}
+            <a key={r} href={`#${r}`} className={`ni ${r === 'inicio' ? 'on' : ''}`}
               onClick={e => { e.preventDefault(); irA(r) }}>
               <Icon d={p} />{label}
             </a>
@@ -189,121 +186,104 @@ function Panel({ sesion, onSalir }) {
           </div>
         </nav>
         <main className="mn">
-          {route === 'inicio' ? (
-            <>
-              <div><p className="bc">Inicio / Inicio</p><h1>Panel del maestrando</h1></div>
+          <div><p className="bc">Inicio / Inicio</p><h1>Panel del maestrando</h1></div>
+          <div className="pn">
+            <div className="ph">Datos del maestrando</div>
+            <div className="dl grid3">
+              <div><span>Maestrando</span><b>{sesion.nombre}</b></div>
+              <div><span>Código</span><b>{sesion.codigo}</b></div>
+              <div><span>Programa</span><b>Maestría en Inteligencia Artificial</b></div>
+              <div><span>Ciclo actual</span><b>II</b></div>
+              <div><span>Condición</span><b>{condicion}</b></div>
+              <div><span>Periodo académico</span><b>2026-2</b></div>
+            </div>
+          </div>
+          <div className="pn sm">
+            <div><span className="mu">Asignaturas del ciclo II</span><div className="k">{cargando ? '—' : matriculas.length}</div></div>
+            <div><span className="mu">Créditos del ciclo II</span><div className="k">{cargando ? '—' : totalCred}</div></div>
+            <div><span className="mu">Créditos aprobados</span><div className="k">15</div></div>
+            <div><span className="mu">Promedio ponderado acumulado</span><div className="k">16.0</div></div>
+          </div>
+          <div className="cols-main">
+            <div className="col-left">
               <div className="pn">
-                <div className="ph">Datos del maestrando</div>
-                <div className="dl grid3">
-                  <div><span>Maestrando</span><b>{sesion.nombre}</b></div>
-                  <div><span>Código</span><b>{sesion.codigo}</b></div>
-                  <div><span>Programa</span><b>Maestría en Inteligencia Artificial</b></div>
-                  <div><span>Ciclo actual</span><b>II</b></div>
-                  <div><span>Condición</span><b>{condicion}</b></div>
-                  <div><span>Periodo académico</span><b>2026-2</b></div>
-                </div>
-              </div>
-              <div className="pn sm">
-                <div><span className="mu">Asignaturas del ciclo II</span><div className="k">{cargando ? '—' : matriculas.length}</div></div>
-                <div><span className="mu">Créditos del ciclo II</span><div className="k">{cargando ? '—' : totalCred}</div></div>
-                <div><span className="mu">Créditos aprobados</span><div className="k">15</div></div>
-                <div><span className="mu">Promedio ponderado acumulado</span><div className="k">16.0</div></div>
-              </div>
-              <div className="cols-main">
-                <div className="col-left">
-                  <div className="pn">
-                    <div className="ph">Asignaturas matriculadas · Ciclo II · 2026-2</div>
-                    <div className="pb">
-                      {error && <p className="api-error">{error}</p>}
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Código</th><th>Asignatura</th><th>Modalidad</th><th className="r">Créd.</th>
-                            <th>Prerrequisito</th><th className="r">Horas asistidas</th><th className="r">% faltas</th><th></th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {matriculas.map(m => {
-                            const meta = META[m.curso_codigo] || { pre: '—', horas: '—', falta: '—' }
-                            return (
-                              <tr key={m.id || m.curso_codigo}>
-                                <td>{m.curso_codigo}</td>
-                                <td>{m.curso}</td>
-                                <td>{m.modalidad}</td>
-                                <td className="r">{m.creditos}</td>
-                                <td>{meta.pre}</td>
-                                <td className="r">{meta.horas}</td>
-                                <td className="r">{meta.falta}</td>
-                                <td className="r"><button className="bt" onClick={() => abrirDemo('av_resumen')}>Ingresar</button></td>
-                              </tr>
-                            )
-                          })}
-                          {!cargando && matriculas.length === 0 && (
-                            <tr><td colSpan="8" className="mu">Sin asignaturas registradas para este usuario.</td></tr>
-                          )}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <div className="pn">
-                    <div className="ph">Accesos directos</div>
-                    <div className="tl">
-                      {DIRECT.map(([r, label, p]) => (
-                        <a key={label} href={`#${r}`} onClick={e => { e.preventDefault(); abrirDemo(r) }}>
-                          <Icon d={p} size={22} />{label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="col-right">
-                  <div className="pn">
-                    <div className="ph">Próximas sesiones</div>
-                    <div className="pb">
-                      <table>
-                        <tbody>
-                          <tr><td>Jue 18:00 – 22:00</td><td>Ética y Regulación de la IA<br /><span className="mu">A204 · Virtual</span></td></tr>
-                          <tr><td>Sáb 8:00 – 11:00</td><td>Machine Learning I<br /><span className="mu">A201 · Presencial</span></td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <div className="pn">
-                    <div className="ph">Anuncios</div>
-                    <div className="pb">
-                      <p><b>Entrega del avance de investigación</b></p>
-                      <p className="mu" style={{ marginTop: 3 }}>Seminario de Investigación I · Subir el avance en PDF al aula virtual antes del 30 de noviembre de 2026.</p>
-                    </div>
-                  </div>
-                  <div className="pn">
-                    <div className="ph">Calendario académico</div>
-                    <div className="pb">
-                      <table>
-                        <tbody>
-                          <tr><td style={{ width: 56 }}><b>21 nov</b></td><td>Evaluación parcial · A201</td></tr>
-                          <tr><td><b>30 nov</b></td><td>Avance de investigación · A205</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <div className="pn aviso"><b>Aviso:</b> Tienes una cuota de pensión por vencer el 30 de noviembre.</div>
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <div><p className="bc">Inicio / {activa ? activa[1] : route}</p><h1>{activa ? activa[1] : route}</h1></div>
-              <div className="pn">
-                <div className="ph">Portal del Maestrando · React + API PHP/MySQL</div>
+                <div className="ph">Asignaturas matriculadas · Ciclo II · 2026-2</div>
                 <div className="pb">
-                  <p style={{ padding: '12px 8px' }}>Esta sección forma parte del prototipo funcional completo y de los mockups aprobados. En la versión React se valida la integración con la API PHP/MySQL para el inicio de sesión del maestrando y la carga de su matrícula.</p>
-                  <div style={{ padding: '0 8px 10px' }}>
-                    <button className="bp" onClick={() => setRoute('inicio')}>Volver al panel</button>
-                  </div>
+                  {error && <p className="api-error">{error}</p>}
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Código</th><th>Asignatura</th><th>Modalidad</th><th className="r">Créd.</th>
+                        <th>Prerrequisito</th><th className="r">Horas asistidas</th><th className="r">% faltas</th><th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {matriculas.map(m => {
+                        const meta = META[m.curso_codigo] || { pre: '—', horas: '—', falta: '—' }
+                        return (
+                          <tr key={m.id || m.curso_codigo}>
+                            <td>{m.curso_codigo}</td>
+                            <td>{m.curso}</td>
+                            <td>{m.modalidad}</td>
+                            <td className="r">{m.creditos}</td>
+                            <td>{meta.pre}</td>
+                            <td className="r">{meta.horas}</td>
+                            <td className="r">{meta.falta}</td>
+                            <td className="r"><button className="bt" onClick={() => abrirDemo('av_resumen')}>Ingresar</button></td>
+                          </tr>
+                        )
+                      })}
+                      {!cargando && matriculas.length === 0 && (
+                        <tr><td colSpan="8" className="mu">Sin asignaturas registradas para este usuario.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            </>
-          )}
+              <div className="pn">
+                <div className="ph">Accesos directos</div>
+                <div className="tl">
+                  {DIRECT.map(([r, label, p]) => (
+                    <a key={label} href={`#${r}`} onClick={e => { e.preventDefault(); abrirDemo(r) }}>
+                      <Icon d={p} size={22} />{label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="col-right">
+              <div className="pn">
+                <div className="ph">Próximas sesiones</div>
+                <div className="pb">
+                  <table>
+                    <tbody>
+                      <tr><td>Jue 18:00 – 22:00</td><td>Ética y Regulación de la IA<br /><span className="mu">A204 · Virtual</span></td></tr>
+                      <tr><td>Sáb 8:00 – 11:00</td><td>Machine Learning I<br /><span className="mu">A201 · Presencial</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div className="pn">
+                <div className="ph">Anuncios</div>
+                <div className="pb">
+                  <p><b>Entrega del avance de investigación</b></p>
+                  <p className="mu" style={{ marginTop: 3 }}>Seminario de Investigación I · Subir el avance en PDF al aula virtual antes del 30 de noviembre de 2026.</p>
+                </div>
+              </div>
+              <div className="pn">
+                <div className="ph">Calendario académico</div>
+                <div className="pb">
+                  <table>
+                    <tbody>
+                      <tr><td style={{ width: 56 }}><b>21 nov</b></td><td>Evaluación parcial · A201</td></tr>
+                      <tr><td><b>30 nov</b></td><td>Avance de investigación · A205</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div className="pn aviso"><b>Aviso:</b> Tienes una cuota de pensión por vencer el 30 de noviembre.</div>
+            </div>
+          </div>
           <footer className="ft">© 2026 Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas · Escuela de Posgrado</footer>
         </main>
       </div>

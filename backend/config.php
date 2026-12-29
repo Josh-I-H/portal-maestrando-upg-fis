@@ -1,20 +1,17 @@
 <?php
-// Configuracion de conexion a la base de datos del prototipo UPG-FIS
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') { exit; }
 
-// Opcional: backend/config.local.php puede devolver ['host'=>..,'port'=>..,'name'=>..,'user'=>..,'pass'=>..]
-$localFile = __DIR__ . '/config.local.php';
-$local = is_file($localFile) ? (array)require $localFile : [];
+$local = is_file(__DIR__ . '/config.local.php') ? (array)require __DIR__ . '/config.local.php' : [];
 
 define('DB_HOST', $local['host'] ?? '127.0.0.1');
-define('DB_PORT', (string)($local['port'] ?? '3306'));
+define('DB_PORT', $local['port'] ?? '3306');
 define('DB_NAME', $local['name'] ?? 'upg_fis_academico');
 define('DB_USER', $local['user'] ?? 'root');
-define('DB_PASS', (string)($local['pass'] ?? ''));
+define('DB_PASS', $local['pass'] ?? '');
 
 function db(): PDO {
     static $pdo = null;
@@ -28,8 +25,7 @@ function db(): PDO {
     return $pdo;
 }
 function body(): array {
-    $raw = file_get_contents('php://input');
-    $data = json_decode($raw, true);
+    $data = json_decode(file_get_contents('php://input'), true);
     return is_array($data) ? $data : $_POST;
 }
 function out($data, int $code = 200): void {
