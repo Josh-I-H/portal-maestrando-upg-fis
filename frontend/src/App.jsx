@@ -28,10 +28,10 @@ const NAV = [
 ]
 
 const DIRECT = [
-  ['academica', 'Aula virtual', 'M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5'],
-  ['inicio', 'Notas', 'M5 4h14v16H5z'],
+  ['av_cursos', 'Aula virtual', 'M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5'],
+  ['notas', 'Notas', 'M5 4h14v16H5z'],
   ['horario', 'Horario', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
-  ['academica', 'Plan de estudios', 'M7 3h10v18H7z'],
+  ['plan', 'Plan de estudios', 'M7 3h10v18H7z'],
   ['pagos', 'Pagos', 'M3 7h18v12H3zM3 11h18']
 ]
 
@@ -142,6 +142,13 @@ function Panel({ sesion, onSalir }) {
   const totalCred = matriculas.reduce((s, m) => s + (+m.creditos || 0), 0)
   const activa = NAV.find(n => n[0] === route)
   const condicion = sesion.estado === 'Activo' ? 'Regular' : (sesion.estado || 'Regular')
+  const abrirDemo = (r) => {
+    window.location.href = './index.html?u=' + encodeURIComponent(sesion.codigo) + '&r=' + encodeURIComponent(r)
+  }
+  const irA = (r) => {
+    if (r === 'inicio') setRoute('inicio')
+    else abrirDemo(r === 'academica' ? 'notas' : r)
+  }
 
   return (
     <div className="app-shell">
@@ -162,11 +169,20 @@ function Panel({ sesion, onSalir }) {
         <nav className="sb" aria-label="Menú principal">
           {NAV.map(([r, label, p]) => (
             <a key={r} href={`#${r}`} className={`ni ${route === r ? 'on' : ''}`}
-              onClick={e => { e.preventDefault(); setRoute(r) }}>
+              onClick={e => { e.preventDefault(); irA(r) }}>
               <Icon d={p} />{label}
             </a>
           ))}
           <div className="side-extra">
+            <a href="#modulos" className="ni" onClick={e => { e.preventDefault(); abrirDemo('modulos') }}>
+              <Icon d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />Portal de módulos
+            </a>
+            <a href="#aula" className="ni" onClick={e => { e.preventDefault(); abrirDemo('av_cursos') }}>
+              <Icon d="M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5" />Aula virtual
+            </a>
+            <a href="#matricula" className="ni" onClick={e => { e.preventDefault(); abrirDemo('matricula') }}>
+              <Icon d="M3 7h18v12H3zM3 11h18" />Matrícula
+            </a>
             <a href="#salir" className="ni" onClick={e => { e.preventDefault(); onSalir() }}>
               <Icon d="M15 12H4M9 7l-5 5 5 5M14 4h6v16h-6" />Cerrar sesión
             </a>
@@ -218,7 +234,7 @@ function Panel({ sesion, onSalir }) {
                                 <td>{meta.pre}</td>
                                 <td className="r">{meta.horas}</td>
                                 <td className="r">{meta.falta}</td>
-                                <td className="r"><button className="bt" onClick={() => setRoute('academica')}>Ingresar</button></td>
+                                <td className="r"><button className="bt" onClick={() => abrirDemo('av_resumen')}>Ingresar</button></td>
                               </tr>
                             )
                           })}
@@ -233,7 +249,7 @@ function Panel({ sesion, onSalir }) {
                     <div className="ph">Accesos directos</div>
                     <div className="tl">
                       {DIRECT.map(([r, label, p]) => (
-                        <a key={label} href={`#${label}`} onClick={e => { e.preventDefault(); setRoute(r) }}>
+                        <a key={label} href={`#${r}`} onClick={e => { e.preventDefault(); abrirDemo(r) }}>
                           <Icon d={p} size={22} />{label}
                         </a>
                       ))}

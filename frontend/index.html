@@ -182,6 +182,7 @@ function sideMat(){
  ${it(false,'Volver al portal','M15 5l-7 7 7 7',`go('modulos')`,true)}</nav>`;
 }
 function go(r){
+ if(r==='info') r='notas';
  if(r==='matricula') r=DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
  route=r;render();
 }
@@ -645,6 +646,19 @@ function render(){
  try{body=(views[route]||vInicio)()}catch(err){console.error(err);body=main('<div class="pn" style="padding:16px">Ocurrió un error al mostrar la vista. Restablezca los datos demo.</div>')}
  document.getElementById('app').innerHTML=`<div class="app">${head()}${side?`<div class="bd">${side}${body}</div>`:body}</div>`;
 }
+(function(){
+ const p=new URLSearchParams(location.search);
+ const cod=(p.get('u')||'').trim().toUpperCase();
+ if(cod){
+  const u=DB.usuarios.find(x=>x.cod===cod);
+  if(u&&u.estado==='Activo'){
+   session={cod:u.cod,nombre:u.nombre,rol:u.rol};
+   route=p.get('r')||(u.rol==='Maestrando'?'inicio':u.rol==='Soporte'?'mesa':'panel');
+   if(route==='info') route='notas';
+   if(route==='matricula') route=DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
+  }
+ }
+})();
 render();
 </script>
 </body>
