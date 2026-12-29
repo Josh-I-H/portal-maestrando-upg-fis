@@ -1,26 +1,110 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6fb; color: #1d2733; }
-.app { min-height: 100vh; display: flex; flex-direction: column; }
-header { background: #0f2b5b; color: #fff; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { font-weight: 700; font-size: 16px; display: flex; flex-direction: column; }
-.brand small { font-weight: 400; font-size: 12px; opacity: .8; }
-.user { font-size: 14px; display: flex; align-items: center; gap: 10px; }
-.user button { background: #c8102e; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-main { flex: 1; width: 100%; max-width: 1020px; margin: 0 auto; padding: 28px 20px; }
-h1 { font-size: 24px; margin: 0 0 18px; color: #0f2b5b; }
-h2 { font-size: 17px; margin: 26px 0 10px; color: #0f2b5b; }
-.login { max-width: 380px; margin: 40px auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 6px 24px rgba(15, 43, 91, .12); display: flex; flex-direction: column; gap: 6px; }
-.login h1 { text-align: center; }
-.login p { margin: 0 0 12px; color: #5a6a7e; font-size: 14px; text-align: center; }
-.login label { font-size: 13px; font-weight: 600; margin-top: 10px; }
-.login input { padding: 10px 12px; border: 1px solid #c9d3e0; border-radius: 8px; font-size: 14px; }
-.login button { margin-top: 18px; background: #0f2b5b; color: #fff; border: 0; border-radius: 8px; padding: 11px; font-size: 15px; font-weight: 600; cursor: pointer; }
-.login button:hover { background: #16407f; }
-.cards { display: flex; gap: 16px; flex-wrap: wrap; }
-.card { background: #fff; border-radius: 10px; padding: 16px 20px; min-width: 160px; box-shadow: 0 2px 10px rgba(15, 43, 91, .08); }
-.card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #5a6a7e; }
-.card .v { font-size: 28px; font-weight: 700; color: #0f2b5b; margin-top: 4px; }
-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(15, 43, 91, .08); font-size: 14px; }
-th { background: #e8eef8; color: #0f2b5b; text-align: left; padding: 10px 12px; font-size: 13px; }
-td { padding: 10px 12px; border-top: 1px solid #edf1f7; }
-tbody tr:hover { background: #f7f9fd; }
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('../assets/fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('../assets/fonts/ibm-plex-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B2433;font-size:13px;background:#EEF2F7}
+*{box-sizing:border-box}p{margin:0}
+button,input,select{font-family:'IBM Plex Sans',sans-serif}
+a{color:#1B365D}
+
+.app-shell{width:100%;min-height:100vh;display:flex;flex-direction:column;background:#EEF2F7}
+.hd{height:60px;background:#fff;color:#1B365D;border-bottom:3px solid #D4AF37;box-shadow:0 2px 8px rgba(27,54,93,.08);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex:none}
+.br{display:flex;align-items:center;gap:14px}
+.br img{width:auto;height:44px;background:none;padding:0;border-radius:0}
+.br b{display:block;font-size:14px;letter-spacing:.06em;font-weight:600;color:#1B365D}
+.br span{font-size:11.5px;color:#596579}
+.us{text-align:right;font-size:12.5px;font-weight:600;color:#1B365D}
+.us span{display:block;font-weight:400;color:#596579;font-size:11.5px}
+
+.bd{display:flex;flex:1 0 auto;min-height:0}
+.sb{width:224px;background:#1B365D;border-right:0;padding:12px 0;flex:none}
+.ni{display:flex;align-items:center;gap:12px;height:42px;padding:0 20px;color:#C9D5E8;text-decoration:none;font-weight:500;border-left:3px solid transparent;cursor:pointer}
+.ni.on{background:rgba(255,255,255,.1);color:#fff;border-left-color:#D4AF37;font-weight:600}
+.side-extra{margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+
+.mn{flex:1;padding:22px 28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.bc{font-size:11.5px;color:#596579}
+h1{margin:2px 0 0;font-size:21px;font-weight:600;color:#1B365D}
+h2{color:#1B365D}
+
+.pn{background:#fff;border:1px solid #E1E8F0;border-radius:8px;box-shadow:0 1px 2px rgba(27,54,93,.06),0 6px 18px rgba(27,54,93,.07)}
+.ph{padding:11px 16px;border-bottom:1px solid #E6ECF3;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#1B365D;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pb{padding:4px 16px 12px}.mu{color:#596579}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;font-weight:600;color:#596579;padding:9px 8px;border-bottom:1px solid #D5DBE5}
+td{padding:10px 8px;border-bottom:1px solid #E8ECF2}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+
+.k{font-size:24px;font-weight:600;color:#1B365D;margin-top:2px}
+.sm{display:grid;grid-template-columns:repeat(4,1fr)}
+.sm>div{padding:14px 18px;border-left:1px solid #E6ECF3}
+.sm>div:first-child{border-left:0}
+
+.bt{border:1px solid #B9C6D8;color:#1B365D;background:#fff;border-radius:6px;padding:5px 12px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.bt:hover{background:#F4F7FC}
+.bp{border:1px solid #00875A;color:#fff;background:#00875A;border-radius:6px;padding:6px 14px;font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.bp:disabled{opacity:.45;cursor:not-allowed}
+.bp:not(:disabled):hover{filter:brightness(1.08)}
+
+.bg{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:#E1F3EA;color:#05603F;white-space:nowrap}
+.bg.wn{background:#FAF0CC;color:#6B5200}
+.bar{height:6px;background:#E3E8F0;border-radius:1px}
+.bar i{display:block;height:100%;background:#00875A}
+
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 28px;padding:14px 16px}
+.dl span{display:block;font-size:11px;color:#596579;text-transform:uppercase;letter-spacing:.05em}
+.dl b{font-weight:600}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#D5DBE5;border-top:1px solid #D5DBE5}
+.tl a{background:#fff;padding:16px 8px;text-align:center;color:#1B365D;font-weight:600;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.tl a:hover{background:#F4F7FC}
+
+.ft{margin-top:auto;font-size:11px;color:#596579;border-top:1px solid #D5DBE5;padding-top:8px}
+.aviso{padding:11px 16px;background:#FBF3D5;border-color:#E8D27A}
+.api-error{color:#B42318;padding:8px 0;font-size:12.5px}
+
+.cols-main{display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
+.col-left,.col-right{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* Login */
+.login-page{width:100%;min-height:100vh;display:flex;flex-direction:column;background:#EEF2F7}
+.login-hd{background:#fff;border-bottom:1px solid #D5DBE5;box-shadow:none;padding:0 28px}
+.login-links{display:flex;gap:26px}
+.login-links a{color:#1B365D;text-decoration:none;font-weight:500;font-size:12.5px}
+.login-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:36px 0;gap:0}
+.login-card{width:940px;max-width:96vw;overflow:hidden}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:4px solid #D4AF37}
+.login-left{background:#1B365D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px}
+.login-logo{width:auto;height:110px;background:#fff;padding:10px;border-radius:10px}
+.login-uni{text-align:center}
+.login-uni b{letter-spacing:.06em;font-size:15px}
+.login-uni p{margin-top:8px;color:#C5D3EA;font-size:12.5px}
+.login-right{padding:40px 44px}
+.login-right h1{font-size:23px}
+.login-sub{margin:4px 0 24px}
+.inp{width:100%;height:44px;border:1px solid #B9C3D3;border-radius:2px;padding:0 12px;font:14px 'IBM Plex Sans',sans-serif;background:#F4F7FC}
+.lb{display:block;font-size:12px;font-weight:600;color:#1B365D;margin:0 0 6px}
+.login-inp{margin-bottom:16px}
+.login-btn{width:100%;height:44px;margin-top:22px;font-size:14px}
+.login-forgot{margin-top:12px;text-align:center}
+.login-forgot a{color:#00875A;font-size:12.5px}
+.login-error{color:#B42318;margin-top:10px;font-size:12.5px}
+.login-campus{padding:26px 0 34px;text-align:center}
+.login-campus h2{font-size:18px;margin:0 0 22px;color:#1B365D}
+.login-tiles{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.tile{width:170px;height:150px;border:1px solid #C5CEDC;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#1B365D;text-decoration:none;font-weight:600;font-size:14px;text-align:center;cursor:pointer}
+.tile small{font-weight:400;color:#596579;font-size:11.5px;padding:0 10px}
+.tile-ico{color:#00875A;display:inline-flex}
+.login-copy{margin-top:18px;font-size:11.5px;color:#596579}
+
+@media(max-width:1000px){
+  .bd{flex-direction:column}
+  .sb{width:100%;display:flex;flex-wrap:wrap;padding:6px}
+  .ni{height:36px}
+  .side-extra{border-top:0;margin-top:0;padding-top:0}
+  .tl{grid-template-columns:repeat(3,1fr)}
+  .cols-main{grid-template-columns:1fr}
+  .login-grid{grid-template-columns:1fr}
+  .login-links{display:none}
+}

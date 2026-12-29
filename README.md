@@ -5,8 +5,9 @@ Proyecto desarrollado durante las prácticas preprofesionales de **Inga Huamán,
 ## Contenido
 - `database/schema.sql` — base de datos relacional (MySQL/MariaDB) con 13 tablas y datos de prueba.
 - `backend/api.php` + `backend/config.php` — API REST en PHP (PDO) para login, usuarios, cursos, notas, matrícula, pagos, tickets, auditoría y reportes.
-- `frontend/index.html` — prototipo funcional de demostración (sin instalación, usa localStorage).
-- `frontend/react.html` + `frontend/src/` — versión React (Vite) conectada a la API PHP; se abre con `npm run dev`.
+- `frontend/index.html` — prototipo funcional de demostración (sin instalación, usa localStorage); su interfaz replica las 29 pantallas de los mockups aprobados.
+- `frontend/react.html` + `frontend/src/` — versión React (Vite) conectada a la API PHP, con el mismo diseño visual de los mockups (login y panel del maestrando); se abre con `npm run dev`.
+- `frontend/assets/` — logo institucional y fuentes IBM Plex Sans locales para uso sin conexión.
 - `docs/` — manual de usuario, guía de instalación y casos de prueba.
 - `../EVIDENCIAS/` — capturas de los mockups y del prototipo.
 
