@@ -33,3 +33,8 @@
 | CORS en consola | Confirme que `config.php` envía las cabeceras `Access-Control-Allow-*`. |
 | Pantalla en blanco en React | Revise la consola y que `VITE_API_URL` apunte a `api.php`. |
 | Datos demo inconsistentes | Pulse **Restablecer datos demo** o vuelva a ejecutar `schema.sql`. |
+
+## D. Regenerar el diagrama entidad-relación desde MySQL
+1. Con Apache y MySQL de XAMPP activos (por ejemplo, en el puerto 3307) e instale Pillow (`pip install pillow`).
+2. Ejecute `python database/generar_er_mysql.py --port 3307`.
+3. El script consulta `information_schema` (tablas, columnas, claves primarias, claves foráneas, restricciones únicas e índices) y sobrescribe `database/ER_Diagrama_upg_fis_academico.png`.

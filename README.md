@@ -4,6 +4,7 @@ Proyecto desarrollado durante las prácticas preprofesionales de **Inga Huamán,
 
 ## Contenido
 - `database/schema.sql` — base de datos relacional (MySQL/MariaDB) con 13 tablas y datos de prueba.
+- `database/ER_Diagrama_upg_fis_academico.png` — diagrama entidad-relación (13 tablas, 11 claves foráneas) generado por ingeniería inversa desde la base MySQL; se regenera con `python database/generar_er_mysql.py`.
 - `backend/api.php` + `backend/config.php` — API REST en PHP (PDO) para login, usuarios, cursos, notas, matrícula, pagos, tickets, auditoría y reportes.
 - `frontend/index.html` — prototipo funcional de demostración (sin instalación, usa localStorage); su interfaz replica las 29 pantallas de los mockups aprobados.
 - `frontend/react.html` + `frontend/src/` — versión React (Vite) conectada a la API PHP, con el mismo diseño visual de los mockups (login y panel del maestrando; las demás secciones del menú abren el prototipo funcional completo con la sesión iniciada); se abre con `npm run dev`.
