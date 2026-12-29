@@ -38,3 +38,5 @@
 1. Con Apache y MySQL de XAMPP activos (por ejemplo, en el puerto 3307) e instale Pillow (`pip install pillow`).
 2. Ejecute `python database/generar_er_mysql.py --port 3307`.
 3. El script consulta `information_schema` (tablas, columnas, claves primarias, claves foráneas, restricciones únicas e índices) y sobrescribe `database/ER_Diagrama_upg_fis_academico.png`.
+
+También puede abrir el modelo `database/upg_fis_academico.mwb` directamente con **MySQL Workbench 8.0** (File > Open Model): muestra el diagrama físico con las 13 tablas y las 11 relaciones, y permite editarlo o exportarlo a SQL desde Database > Forward Engineer.
