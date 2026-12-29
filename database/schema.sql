@@ -24,7 +24,7 @@ CREATE TABLE usuarios (
   FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 INSERT INTO usuarios (codigo,nombre,rol_id,estado,clave_hash) VALUES
- ('MG-2026-014','INGA HUAMÁN, JOSEPH JESÚS',1,'Activo','$2y$10$6C0/oz354f75WbzlnlF2seM1yK0wp/M8bke1voSj1oytg2zCNEnAS'),
+ ('MG-2026-014','CHÁVEZ MENDOZA, ANDREA VALERIA',1,'Activo','$2y$10$6C0/oz354f75WbzlnlF2seM1yK0wp/M8bke1voSj1oytg2zCNEnAS'),
  ('MG-2026-011','Quispe Rojas, Ana',1,'Activo','$2y$10$6C0/oz354f75WbzlnlF2seM1yK0wp/M8bke1voSj1oytg2zCNEnAS'),
  ('MG-2026-022','Condor Ramos, Pedro',1,'Bloqueado','$2y$10$6C0/oz354f75WbzlnlF2seM1yK0wp/M8bke1voSj1oytg2zCNEnAS'),
  ('DOC-0042','Dr. Mendoza Paredes, Luis',2,'Activo','$2y$10$6C0/oz354f75WbzlnlF2seM1yK0wp/M8bke1voSj1oytg2zCNEnAS'),
@@ -161,7 +161,7 @@ INSERT INTO tickets (numero,solicitante,categoria,asunto,prioridad,estado) VALUE
  ('T-0148','Condor Ramos, Pedro','Acceso','No puedo ingresar al campus','Alta','En atencion'),
  ('T-0147','Quispe Rojas, Ana','Aula virtual','No veo la Unidad 2','Media','Abierto'),
  ('T-0146','Dra. Aliaga Lazo','Notas','Error al registrar notas','Alta','Abierto'),
- ('T-0145','Inga Huamán, Joseph','Matrícula','Pago no reflejado','Media','En atencion');
+ ('T-0145','Chávez Mendoza, Andrea','Matrícula','Pago no reflejado','Media','En atencion');
 
 CREATE TABLE auditoria (
   id INT AUTO_INCREMENT PRIMARY KEY,

@@ -51,10 +51,10 @@ select{font-family:'IBM Plex Sans',sans-serif}button,input,select{font-family:'I
 <script>
 /* Prototipo funcional de demostracion - UPG-FIS / UNCP
    Diseno alineado a los mockups (Anexo 7). Datos en localStorage; backend PHP/MySQL en ../backend. */
-const KEY='upg_fis_demo_v3';
+const KEY='upg_fis_demo_v4';
 const seed=()=>({
  usuarios:[
-  {cod:'MG-2026-014',nombre:'INGA HUAMÁN, JOSEPH JESÚS',rol:'Maestrando',estado:'Activo',clave:'1234',acceso:'Hoy 08:40'},
+  {cod:'MG-2026-014',nombre:'CHÁVEZ MENDOZA, ANDREA VALERIA',rol:'Maestrando',estado:'Activo',clave:'1234',acceso:'Hoy 08:40'},
   {cod:'MG-2026-011',nombre:'Quispe Rojas, Ana',rol:'Maestrando',estado:'Activo',clave:'1234',acceso:'Hoy 09:12'},
   {cod:'MG-2026-022',nombre:'Condor Ramos, Pedro',rol:'Maestrando',estado:'Bloqueado',clave:'1234',acceso:'12/11/2026'},
   {cod:'DOC-0042',nombre:'Dr. Mendoza Paredes, Luis',rol:'Docente',estado:'Activo',clave:'1234',acceso:'Ayer 21:05'},
@@ -81,7 +81,7 @@ const seed=()=>({
   {n:'T-0148',sol:'Condor Ramos, Pedro',cat:'Acceso',as:'No puedo ingresar al campus',pri:'Alta',est:'En atención'},
   {n:'T-0147',sol:'Quispe Rojas, Ana',cat:'Aula virtual',as:'No veo la Unidad 2',pri:'Media',est:'Abierto'},
   {n:'T-0146',sol:'Dra. Aliaga Lazo',cat:'Notas',as:'Error al registrar notas',pri:'Alta',est:'Abierto'},
-  {n:'T-0145',sol:'Inga Huamán, Joseph',cat:'Matrícula',as:'Pago no reflejado',pri:'Media',est:'En atención'},
+  {n:'T-0145',sol:'Chávez Mendoza, Andrea',cat:'Matrícula',as:'Pago no reflejado',pri:'Media',est:'En atención'},
   {n:'T-0144',sol:'Huaman Lazo, Rosa',cat:'Acceso',as:'Recuperar contraseña',pri:'Baja',est:'Resuelto'}
  ],
  logs:[
@@ -224,7 +224,7 @@ function entrar(){
 
 /* ---------- Vistas maestrando ---------- */
 function vModulos(){
- return main(`<div><p class="bc">Inicio / Aula virtual</p><h1>Portal de módulos</h1></div><div><h1>Bienvenido, Joseph</h1><p class="mu" style="margin-top:4px">Seleccione el módulo al que desea ingresar.</p></div>
+ return main(`<div><p class="bc">Inicio / Aula virtual</p><h1>Portal de módulos</h1></div><div><h1>Bienvenida, Andrea</h1><p class="mu" style="margin-top:4px">Seleccione el módulo al que desea ingresar.</p></div>
  <div style="display:flex;gap:18px;flex-wrap:wrap">
   <div class="pn" style="flex:1;min-width:280px"><div class="ph">Matrícula<span class="bg wn">Abre el 18 de enero</span></div><div style="padding:18px 16px 20px"><p style="font-size:14px;line-height:1.5;min-height:62px">Pague su matrícula, seleccione asignaturas y obtenga su ficha de matrícula.</p><table style="margin:12px 0 18px"><tr><td class="mu" style="width:46%">Proceso</td><td>2027-1</td></tr><tr><td class="mu" style="width:46%">Ciclo</td><td>III · 19 créditos</td></tr><tr><td class="mu" style="width:46%">Fechas (ref.)</td><td>18 al 29 de enero</td></tr></table><button class="bp" style="padding:10px 20px;font-size:13px" onclick="go('matricula')">Ir a Matrícula</button></div></div>
   <div class="pn" style="flex:1;min-width:280px"><div class="ph">Intranet<span class="bg ">Disponible</span></div><div style="padding:18px 16px 20px"><p style="font-size:14px;line-height:1.5;min-height:62px">Consulte horario, notas, plan de estudios, investigación y pagos.</p><table style="margin:12px 0 18px"><tr><td class="mu" style="width:46%">Periodo</td><td>2026-2 · Ciclo II</td></tr><tr><td class="mu" style="width:46%">Asignaturas</td><td>5 · 18 créditos</td></tr><tr><td class="mu" style="width:46%">Pagos</td><td>1 cuota pendiente</td></tr></table><button class="bp" style="padding:10px 20px;font-size:13px" onclick="go('inicio')">Ir a Intranet</button></div></div>
