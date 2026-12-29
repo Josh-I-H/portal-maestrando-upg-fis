@@ -2,7 +2,7 @@
 
 ## A. Modo demostración (sin instalación)
 1. Abra `frontend/index.html` en un navegador (Chrome/Edge).
-2. Ingrese con `MG-2026-014` / `1234`.
+2. Ingrese con `MG-2026-014` / `1234` (maestrando) o pruebe los portales de docente (`DOC-0042`), administrativo (`ADM-0003`) y soporte (`SOP-0001`), todos con contraseña `1234`.
 3. Los cambios se guardan en `localStorage`; use **Restablecer datos demo** para volver al inicio.
 
 ## B. Versión React + API PHP + MySQL

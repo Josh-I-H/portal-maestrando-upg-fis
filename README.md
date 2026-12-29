@@ -14,7 +14,7 @@ Proyecto desarrollado durante las prácticas preprofesionales de **Inga Huamán,
 - `../EVIDENCIAS/` — capturas de los mockups y del prototipo.
 
 ## Ejecución rápida
-Abra `frontend/index.html` con doble clic y use `MG-2026-014` / `1234`. Todos los datos mostrados (maestrando, notas, pagos, etc.) son ficticios y sirven únicamente para demostrar el funcionamiento.
+Abra `frontend/index.html` con doble clic y use `MG-2026-014` / `1234`. Cada rol tiene su propio portal y menú: maestrando (`MG-2026-014`), docente (`DOC-0042`), administrativo (`ADM-0003`) y soporte (`SOP-0001`), todos con contraseña `1234`. Todos los datos mostrados son ficticios y sirven únicamente para demostrar el funcionamiento.
 
 ## Tecnologías
 React · PHP 8 · MySQL/MariaDB · XAMPP · Node.js/npm · Git/GitHub · Figma · Postman.

@@ -90,8 +90,8 @@ function Login({ onLogin }) {
             </div>
             <form className="login-right" onSubmit={entrar}>
               <h1>Bienvenido al Campus Virtual</h1>
-              <p className="mu login-sub">Ingrese con su código de maestrando.</p>
-              <label className="lb" htmlFor="codigo">Código de maestrando</label>
+              <p className="mu login-sub">Ingrese con su código institucional.</p>
+              <label className="lb" htmlFor="codigo">Código de usuario</label>
               <input id="codigo" className="inp login-inp" value={codigo} onChange={e => setCodigo(e.target.value)} />
               <label className="lb" htmlFor="clave">Contraseña</label>
               <input id="clave" type="password" className="inp" value={clave} onChange={e => setClave(e.target.value)} />
@@ -293,7 +293,15 @@ function Panel({ sesion, onSalir }) {
 
 export default function App() {
   const [sesion, setSesion] = useState(null)
+  const entrar = (u) => {
+    if (u.rol && u.rol !== 'Maestrando') {
+      const r = u.rol === 'Docente' ? 'doc_panel' : u.rol === 'Soporte' ? 'mesa' : 'panel'
+      window.location.href = './index.html?u=' + encodeURIComponent(u.codigo) + '&r=' + encodeURIComponent(r)
+      return
+    }
+    setSesion(u)
+  }
   return sesion
     ? <Panel sesion={sesion} onSalir={() => setSesion(null)} />
-    : <Login onLogin={setSesion} />
+    : <Login onLogin={entrar} />
 }

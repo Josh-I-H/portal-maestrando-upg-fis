@@ -99,7 +99,7 @@ const ft=()=>'<footer class="ft">© 2026 Universidad Nacional del Centro del Per
 const main=inner=>`<main class="mn">${inner}${ft()}</main>`;
 const ico=(p,sz)=>`<svg width="${sz||18}" height="${sz||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sz?'1.7':'1.8'}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"></path></svg>`;
 const tieneU2=c=>c.u2!==null&&c.u2!==undefined;
-const rolInicio=rol=>rol==='Maestrando'?'inicio':rol==='Soporte'?'mesa':'panel';
+const rolInicio=rol=>rol==='Maestrando'?'inicio':rol==='Docente'?'doc_panel':rol==='Soporte'?'mesa':'panel';
 function normalizar(r){
  if(r==='info') return 'notas';
  if(r==='matricula') return DB.matricula.final?'mat_fin':DB.matricula.pago?'mat_hab':'mat_pago';
@@ -127,6 +127,19 @@ const ADM_NAV=[
  ['mesa','Mesa de ayuda','M4 5h16v11H9l-5 4z'],
  ['consulta','Consulta de usuario','M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5']
 ];
+const DOC_NAV=[
+ ['doc_panel','Panel docente','M3 11l9-8 9 8M5 10v10h14V10'],
+ ['doc_cursos','Mis cursos','M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5'],
+ ['doc_estudiantes','Estudiantes','M16 11a4 4 0 10-8 0 4 4 0 008 0zM4 20c1-4 15-4 16 0'],
+ ['doc_notas','Registro de notas','M5 20V10M12 20V4M19 20v-7'],
+ ['doc_asistencia','Asistencia','M4 6h16v14H4zM8 12l3 3 5-6'],
+ ['doc_actas','Actas','M6 3h9l3 3v15H6zM9 11h6M9 15h6'],
+ ['doc_silabo','Sílabo y materiales','M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5']
+];
+const ADM_ROUTES=['panel','usuarios','periodos','gmat','actas','gcursos','reportes','auditoria'];
+const SOP_ROUTES=['mesa','consulta'];
+const MEST_ROUTES=['inicio','horario','pagos','notas','plan','asistencia','situacion','tesis','tramites','modulos','av_cursos','av_resumen','av_unidades','av_tareas','av_calif','mat_pago','mat_hab','mat_sel','mat_fin'];
+const rutasRol=rol=>rol==='Maestrando'?MEST_ROUTES:rol==='Docente'?DOC_NAV.map(x=>x[0]):rol==='Administrativo'?ADM_ROUTES:SOP_ROUTES;
 const CURSO_NAV=[
  ['av_resumen','Resumen del curso','M3 11l9-8 9 8M5 10v10h14V10'],
  ['av_unidades','Unidades','M3 7h7l2 2h9v10H3z'],
@@ -142,9 +155,10 @@ const CURSO_NAV=[
 const NO_DISP=['examenes','foros','lecturas','calendario','chat','videoconferencia','grupos'];
 function head(){
  const adm=session.rol!=='Maestrando';
- const sub=adm?'Escuela de Posgrado · ADESA · Administración y soporte':'Escuela de Posgrado · Facultad de Ingeniería de Sistemas · Portal del Maestrando';
+ const sub=session.rol==='Maestrando'?'Escuela de Posgrado · Facultad de Ingeniería de Sistemas · Portal del Maestrando':session.rol==='Docente'?'Escuela de Posgrado · Facultad de Ingeniería de Sistemas · Portal del Docente':session.rol==='Soporte'?'Escuela de Posgrado · Mesa de ayuda y soporte técnico':'Escuela de Posgrado · ADESA · Administración y soporte';
  let us;
- if(adm){us={t:session.rol==='Soporte'?'SOPORTE TÉCNICO FIS':session.rol==='Docente'?'DOCENTE':'ADMINISTRADOR GENERAL',s:'Rol: '+(session.rol==='Soporte'?'Soporte técnico':session.rol==='Docente'?'Docente':'Administrador general')}}
+ if(session.rol==='Docente'){us={t:'DOCENTE',s:'Rol: Docente · '+session.cod}}
+ else if(adm){us={t:session.rol==='Soporte'?'SOPORTE TÉCNICO FIS':'ADMINISTRADOR GENERAL',s:'Rol: '+(session.rol==='Soporte'?'Soporte técnico':'Administrador general')}}
  else{const av=route==='modulos'||route.startsWith('av_');const mat=['mat_pago','mat_hab','mat_sel','mat_fin'].includes(route);us={t:session.nombre,s:mat?`Código ${session.cod} · Matrícula 2027-1`:av?`Código ${session.cod} · Periodo 2026-2`:`Código ${session.cod} · ${route==='asistencia'?'Semestre II':'Ciclo II'} · 2026-2`}}
  return `<header class="hd"><div class="br"><img src="assets/logo-fis.png" alt="Logo FIS"><div><b>UNIVERSIDAD NACIONAL DEL CENTRO DEL PERÚ</b><span>${sub}</span></div></div><div class="us">${esc(us.t)}<span>${esc(us.s)}</span></div></header>`;
 }
@@ -159,7 +173,13 @@ function sideMaest(){
  return `<nav class="sb" aria-label="Menú principal">${nav}${sideExtra()}</nav>`;
 }
 function sideAdmin(){
- return `<nav class="sb" aria-label="Menú principal">${ADM_NAV.map(([r,l,p])=>`<a href="javascript:;" class="ni ${route===r?'on':''}" onclick="go('${r}')">${ico(p)}${l}</a>`).join('')}${sideExtra(false)}</nav>`;
+ return `<nav class="sb" aria-label="Menú principal">${ADM_NAV.filter(([r])=>ADM_ROUTES.includes(r)).map(([r,l,p])=>`<a href="javascript:;" class="ni ${route===r?'on':''}" onclick="go('${r}')">${ico(p)}${l}</a>`).join('')}${sideExtra(false)}</nav>`;
+}
+function sideSoporte(){
+ return `<nav class="sb" aria-label="Menú principal">${ADM_NAV.filter(([r])=>SOP_ROUTES.includes(r)).map(([r,l,p])=>`<a href="javascript:;" class="ni ${route===r?'on':''}" onclick="go('${r}')">${ico(p)}${l}</a>`).join('')}${sideExtra(false)}</nav>`;
+}
+function sideDoc(){
+ return `<nav class="sb" aria-label="Menú principal">${DOC_NAV.map(([r,l,p])=>`<a href="javascript:;" class="ni ${route===r?'on':''}" onclick="go('${r}')">${ico(p)}${l}</a>`).join('')}${sideExtra(false)}</nav>`;
 }
 function sideExtra(mods=true){
  const out=mods?`<a href="javascript:;" class="ni" onclick="go('modulos')">${ico('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z')}Portal de módulos</a><a href="javascript:;" class="ni" onclick="go('av_cursos')">${ico('M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5')}Aula virtual</a><a href="javascript:;" class="ni" onclick="go('matricula')">${ico('M3 7h18v12H3zM3 11h18')}Matrícula</a>`:'';
@@ -192,14 +212,14 @@ function vLogin(){
   <div class="pn" style="width:940px;max-width:96vw;overflow:hidden">
    <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:4px solid #D4AF37">
     <div style="background:#1B365D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px"><img src="assets/logo-fis.png" alt="Logo FIS" style="width:auto;height:110px;background:#fff;padding:10px;border-radius:10px"><div style="text-align:center"><b style="letter-spacing:.06em;font-size:15px">UNIVERSIDAD NACIONAL<br>DEL CENTRO DEL PERÚ</b><p style="margin-top:8px;color:#C5D3EA;font-size:12.5px">Escuela de Posgrado · Facultad de Ingeniería de Sistemas</p></div></div>
-    <div style="padding:40px 44px"><h1 style="font-size:23px">Bienvenido al Campus Virtual</h1><p class="mu" style="margin:4px 0 24px">Ingrese con su código de maestrando.</p>
-     <label class="lb" for="cod">Código de maestrando</label><input id="cod" class="inp" value="MG-2026-014" style="margin-bottom:16px" onkeydown="if(event.key==='Enter')entrar()">
+    <div style="padding:40px 44px"><h1 style="font-size:23px">Bienvenido al Campus Virtual</h1><p class="mu" style="margin:4px 0 24px">Ingrese con su código institucional.</p>
+     <label class="lb" for="cod">Código de usuario</label><input id="cod" class="inp" value="MG-2026-014" style="margin-bottom:16px" onkeydown="if(event.key==='Enter')entrar()">
      <label class="lb" for="cla">Contraseña</label><input id="cla" type="password" class="inp" value="1234" onkeydown="if(event.key==='Enter')entrar()">
      <button class="bp" style="width:100%;height:44px;margin-top:22px;font-size:14px" onclick="entrar()">Iniciar sesión</button><p style="margin-top:12px;text-align:center"><a href="javascript:;" onclick="toast('Recuperación de contraseña disponible en la versión completa')" style="color:#00875A;font-size:12.5px">¿Olvidó su contraseña?</a></p></div>
    </div>
    <div style="padding:26px 0 34px;text-align:center"><h2 style="font-size:18px;margin:0 0 22px;color:#1B365D">Campus Virtual</h2><div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap"><a href="javascript:;" class="tile" onclick="toast('Inicie sesión para acceder a la Intranet')"><span style="color:#00875A;display:inline-flex">${ico('M3 5h18v12H3zM8 21h8M12 17v4',44)}</span>Intranet<small>Notas, horario, pagos y plan de estudios</small></a><a href="javascript:;" class="tile" onclick="toast('Inicie sesión para acceder a Matrícula')"><span style="color:#00875A;display:inline-flex">${ico('M4 5h16v15H4zM8 12l3 3 5-6',44)}</span>Matrícula<small>Pago, selección de asignaturas y ficha</small></a><a href="javascript:;" class="tile" onclick="toast('Inicie sesión para acceder al Aula virtual')"><span style="color:#00875A;display:inline-flex">${ico('M4 5l8-3 8 3-8 3zM6 10v5c3 2 9 2 12 0v-5',44)}</span>Aula virtual<small>Cursos, tareas, foros y videoconferencia</small></a></div></div>
   </div>
-  <p class="mu" style="margin-top:18px;font-size:11.5px">Acceso de demostración: MG-2026-014 (maestrando) · ADM-0003 (administrativo) · SOP-0001 (soporte) · Contraseña: 1234 · <a href="javascript:;" onclick="reset()" style="color:#596579;text-decoration:underline">Restablecer datos demo</a></p>
+  <p class="mu" style="margin-top:18px;font-size:11.5px">Acceso de demostración: MG-2026-014 (maestrando) · DOC-0042 (docente) · ADM-0003 (administrativo) · SOP-0001 (soporte) · Contraseña: 1234 · <a href="javascript:;" onclick="reset()" style="color:#596579;text-decoration:underline">Restablecer datos demo</a></p>
   <p class="mu" style="margin-top:8px;font-size:11.5px">© 2026 Universidad Nacional del Centro del Perú · Escuela de Posgrado</p>
  </main></div>`;
 }
@@ -446,7 +466,7 @@ function vPanel(){
   <div class="pn"><div class="ph">Estado de servicios</div><div class="pb"><table><tr><th>Servicio</th><th>Estado</th></tr><tr><td>Campus Virtual</td><td><span class="bg ">Operativo</span></td></tr><tr><td>Matrícula</td><td><span class="bg ">Operativo</span></td></tr><tr><td>Aula virtual</td><td><span class="bg ">Operativo</span></td></tr><tr><td>Correo institucional</td><td><span class="bg wn">Degradado</span></td></tr><tr><td>Copia de seguridad</td><td>Hoy 03:00 · <span class="bg ">Correcta</span></td></tr></table></div></div>
  </div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
-  <div class="pn"><div class="ph">Alertas pendientes</div><div class="pb"><table><tr><th>Alerta</th><th>Acción</th></tr><tr><td>2 actas sin cerrar · Ciclo II</td><td><button class="bt" onclick="go('actas')">Ver actas</button></td></tr><tr><td>1 ticket de prioridad alta</td><td><button class="bt" onclick="go('mesa')">Atender</button></td></tr><tr><td>5 maestrandos con pago pendiente</td><td><button class="bt" onclick="go('gmat')">Ver</button></td></tr></table></div></div>
+  <div class="pn"><div class="ph">Alertas pendientes</div><div class="pb"><table><tr><th>Alerta</th><th>Acción</th></tr><tr><td>2 actas sin cerrar · Ciclo II</td><td><button class="bt" onclick="go('actas')">Ver actas</button></td></tr><tr><td>1 ticket de prioridad alta</td><td><button class="bt" onclick="go('reportes')">Ver reportes</button></td></tr><tr><td>5 maestrandos con pago pendiente</td><td><button class="bt" onclick="go('gmat')">Ver</button></td></tr></table></div></div>
   <div class="pn"><div class="ph">Actividad reciente</div><div class="pb"><table><tr><th>Hora</th><th>Evento</th></tr>${act}</table></div></div>
  </div>`);
 }
@@ -622,17 +642,82 @@ function buscar(){
  render();
 }
 
+const DOC_EXTRA={cod:'A301',nom:'Deep Learning',cred:4,mod:'Presencial',doc:'Dr. Mendoza Paredes',u1:null,u2:null,asist:92,pre:'A201, A103',horas:'44 / 48 h',falta:8.3,acta:'Abierta'};
+const docCursos=()=>{const base=DB.cursos.filter(c=>String(c.doc||'').toLowerCase().includes('mendoza'));return base.some(c=>c.cod==='A301')?base:base.concat([{...DOC_EXTRA,acta:DB.docActaExtra||DOC_EXTRA.acta}])};
+const docAlumnos=()=>DB.usuarios.filter(u=>u.rol==='Maestrando'&&u.estado==='Activo');
+const docHorario=c=>c.cod==='A201'?'Sáb 08:00 – 11:00':c.cod==='A301'?'Sáb 11:15 – 14:15':'—';
+function vDocPanel(){
+ const cs=docCursos(),als=docAlumnos(),abiertas=cs.filter(c=>c.acta==='Abierta').length;
+ const filas=cs.map(c=>`<tr><td>${c.cod}</td><td>${esc(c.nom)}</td><td>${c.mod}</td><td class="r">${c.cred}</td><td>${docHorario(c)}</td><td><span class="bg ${c.acta==='Abierta'?'':'wn'}">${c.acta}</span></td><td><button class="bt" onclick="go('doc_notas')">Notas</button> <button class="bt" onclick="go('doc_asistencia')">Asistencia</button></td></tr>`).join('');
+ return main(`<div><p class="bc">Inicio / Panel docente</p><h1>Panel del docente</h1></div>
+ <div class="pn sm" style="grid-template-columns:repeat(4,1fr)"><div><span class="mu">Mis cursos</span><div class="k">${cs.length}</div></div><div><span class="mu">Estudiantes activos</span><div class="k">${als.length}</div></div><div><span class="mu">Actas abiertas</span><div class="k">${abiertas}</div></div><div><span class="mu">Periodo</span><div class="k" style="font-size:20px;margin-top:5px">2026-2</div></div></div>
+ <div class="pn"><div class="ph">Datos del docente<span>${esc(session.nombre)} · ${session.cod}</span></div><div class="dl" style="grid-template-columns:repeat(3,1fr)"><div><span>Docente</span><b>${esc(session.nombre)}</b></div><div><span>Código</span><b>${session.cod}</b></div><div><span>Rol</span><b>Docente</b></div><div><span>Programa</span><b>Maestría en Inteligencia Artificial</b></div><div><span>Periodo académico</span><b>2026-2</b></div><div><span>Estado</span><b>Activo</b></div></div></div>
+ <div class="pn"><div class="ph">Mis cursos asignados<span><button class="bt" onclick="go('doc_silabo')">Ver sílabo</button></span></div><div class="pb"><table><tr><th>Código</th><th>Curso</th><th>Modalidad</th><th class="r">Créditos</th><th>Horario</th><th>Acta</th><th>Acciones</th></tr>${filas}</table></div></div>`);
+}
+function vDocCursos(){
+ const filas=docCursos().map(c=>`<tr><td>${c.cod}</td><td>${esc(c.nom)}</td><td>${c.mod}</td><td class="r">${c.cred}</td><td>${docHorario(c)}</td><td>${c.pre||'Ninguno'}</td><td><button class="bt" onclick="go('doc_estudiantes')">Estudiantes</button> <button class="bt" onclick="go('doc_notas')">Notas</button></td></tr>`).join('');
+ return main(`<div><p class="bc">Inicio / Mis cursos</p><h1>Mis cursos asignados</h1></div>
+ <div class="pn"><div class="ph">Cursos · Periodo 2026-2</div><div class="pb"><table><tr><th>Código</th><th>Curso</th><th>Modalidad</th><th class="r">Créditos</th><th>Horario</th><th>Prerrequisito</th><th>Acciones</th></tr>${filas}</table></div></div>
+ <div class="pn" style="padding:12px 16px"><b>Aula virtual</b><p class="mu" style="margin-top:4px">Como docente puede publicar materiales, tareas y foros desde el aula virtual de cada asignatura.</p></div>`);
+}
+function vDocEstudiantes(){
+ const filas=docAlumnos().map((u,i)=>`<tr><td>${u.cod}</td><td>${esc(u.nombre)}</td><td>A201</td><td><span class="bg">Matriculado</span></td><td>${i?15.0:16.0}</td><td><button class="bt" onclick="go('doc_notas')">Ver notas</button> <button class="bt" onclick="go('doc_asistencia')">Asistencia</button></td></tr>`).join('');
+ return main(`<div><p class="bc">Inicio / Estudiantes</p><h1>Estudiantes matriculados</h1></div>
+ <div class="pn"><div class="ph">Estudiantes de Machine Learning I (A201)</div><div class="pb"><table><tr><th>Código</th><th>Maestrando</th><th>Curso</th><th>Estado</th><th>Promedio actual</th><th>Acciones</th></tr>${filas}</table></div></div>`);
+}
+function vDocNotas(){
+ DB.docNotas=DB.docNotas||{};
+ const filas=docAlumnos().map(u=>{const n=DB.docNotas[u.cod]||{u1:'',u2:''};return `<tr><td>${u.cod}</td><td>${esc(u.nombre)}</td><td>A201</td><td><input id="dn_${u.cod}_1" class="inp" style="height:34px;width:74px" value="${esc(n.u1)}"></td><td><input id="dn_${u.cod}_2" class="inp" style="height:34px;width:74px" value="${esc(n.u2)}"></td></tr>`}).join('');
+ return main(`<div><p class="bc">Inicio / Registro de notas</p><h1>Registro de notas</h1></div>
+ <div class="pn"><div class="ph">Machine Learning I (A201) · Unidades 1 y 2</div><div class="pb"><table><tr><th>Código</th><th>Maestrando</th><th>Curso</th><th>Nota U1</th><th>Nota U2</th></tr>${filas}</table><div style="margin-top:12px"><button class="bp" onclick="guardarNotasDoc()">Guardar notas</button></div></div></div>
+ <div class="pn" style="padding:12px 16px"><span class="mu">Las notas se guardan en el prototipo local (demo). En la versión conectada se registran mediante la API.</span></div>`);
+}
+function guardarNotasDoc(){
+ DB.docNotas=DB.docNotas||{};
+ docAlumnos().forEach(u=>{const a=document.getElementById('dn_'+u.cod+'_1'),b=document.getElementById('dn_'+u.cod+'_2');DB.docNotas[u.cod]={u1:a?a.value.trim():'',u2:b?b.value.trim():''}});
+ save();log('Registrar notas','Docente');toast('Notas guardadas (demo)');render();
+}
+function vDocAsistencia(){
+ DB.docAsist=DB.docAsist||{};
+ const filas=docAlumnos().map(u=>{const e=DB.docAsist[u.cod]||'Asistio';return `<tr><td>${u.cod}</td><td>${esc(u.nombre)}</td><td>A201</td><td><select id="da_${u.cod}" class="inp" style="height:34px">${['Asistio','Falta','Justificada'].map(x=>`<option ${e===x?'selected':''}>${x}</option>`).join('')}</select></td></tr>`}).join('');
+ return main(`<div><p class="bc">Inicio / Asistencia</p><h1>Registro de asistencia</h1></div>
+ <div class="pn"><div class="ph">Control de asistencia · Machine Learning I (A201)</div><div class="pb"><table><tr><th>Código</th><th>Maestrando</th><th>Curso</th><th>Estado</th></tr>${filas}</table><div style="margin-top:12px"><button class="bp" onclick="guardarAsistDoc()">Guardar asistencia</button></div></div></div>`);
+}
+function guardarAsistDoc(){
+ DB.docAsist=DB.docAsist||{};
+ docAlumnos().forEach(u=>{const e=document.getElementById('da_'+u.cod);if(e)DB.docAsist[u.cod]=e.value});
+ save();log('Registrar asistencia','Docente');toast('Asistencia guardada (demo)');render();
+}
+function vDocActas(){
+ const filas=docCursos().map(c=>`<tr><td>${c.cod}</td><td>${esc(c.nom)}</td><td>${docHorario(c)}</td><td><span class="bg ${c.acta==='Abierta'?'':'wn'}">${c.acta}</span></td><td>${c.acta==='Abierta'?`<button class="bp" onclick="cerrarActaDoc('${c.cod}')">Cerrar acta</button>`:'<span class="mu">Acta cerrada</span>'}</td></tr>`).join('');
+ return main(`<div><p class="bc">Inicio / Actas</p><h1>Actas de evaluación</h1></div>
+ <div class="pn"><div class="ph">Actas · Periodo 2026-2</div><div class="pb"><table><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Estado</th><th>Acción</th></tr>${filas}</table></div></div>`);
+}
+function cerrarActaDoc(cod){
+ const c=DB.cursos.find(x=>x.cod===cod);
+ if(c){c.acta='Cerrada';save()}
+ else if(cod==='A301'){DB.docActaExtra='Cerrada';save()}
+ log('Cerrar acta '+cod,'Docente');toast('Acta cerrada (demo)');render();
+}
+function vDocSilabo(){
+ return main(`<div><p class="bc">Inicio / Sílabo y materiales</p><h1>Sílabo y materiales</h1></div>
+ <div class="pn"><div class="ph">Machine Learning I (A201)<span>4 créditos · Presencial · Dr. Mendoza Paredes</span></div><div class="dl" style="grid-template-columns:repeat(3,1fr)"><div><span>Unidad I</span><b>Fundamentos de Machine Learning</b></div><div><span>Unidad II</span><b>Modelos supervisados y validación</b></div><div><span>Evaluación</span><b>Prácticas 50% · Examen 50%</b></div></div></div>
+ <div class="pn"><div class="ph">Contenido y recursos</div><div class="pb"><table><tr><th>Semana</th><th>Tema</th><th>Recurso</th><th>Acción</th></tr><tr><td>1</td><td>Introducción y regresión lineal</td><td>Lectura PDF</td><td><button class="bt" onclick="toast('Material descargado (demo)')">Descargar</button></td></tr><tr><td>2</td><td>Clasificación y árboles de decisión</td><td>Diapositivas</td><td><button class="bt" onclick="toast('Material descargado (demo)')">Descargar</button></td></tr><tr><td>3</td><td>Evaluación de modelos</td><td>Notebook</td><td><button class="bt" onclick="toast('Material descargado (demo)')">Descargar</button></td></tr></table><div style="margin-top:12px"><button class="bp" onclick="toast('Material publicado (demo)')">Publicar material</button></div></div></div>`);
+}
 function render(){
  if(!session){vLogin();return}
- const adm=session.rol!=='Maestrando';
+ if(!rutasRol(session.rol).includes(route)) route=rolInicio(session.rol);
+ const rol=session.rol;
  const COURSE=['av_resumen','av_unidades','av_tareas','av_calif'];
  let side='';
- if(route==='modulos'||route==='av_cursos') side='';
- else if(adm) side=sideAdmin();
+ if(rol==='Docente') side=sideDoc();
+ else if(rol==='Administrativo') side=sideAdmin();
+ else if(rol==='Soporte') side=sideSoporte();
+ else if(route==='modulos'||route==='av_cursos') side='';
  else if(COURSE.includes(route)) side=sideCurso();
  else if(['mat_pago','mat_hab','mat_sel','mat_fin'].includes(route)) side=sideMat();
  else side=sideMaest();
- const views={modulos:vModulos,inicio:vInicio,horario:vHorario,pagos:vPagos,notas:vNotas,plan:vPlan,asistencia:vAsistencia,situacion:vSituacion,tesis:vTesis,tramites:vTramites,av_cursos:vAvCursos,av_resumen:vAvResumen,av_unidades:vAvUnidades,av_tareas:vAvTareas,av_calif:vAvCalif,mat_pago:vMatPago,mat_hab:vMatHab,mat_sel:vMatSel,mat_fin:vMatFin,panel:vPanel,usuarios:vUsuarios,periodos:vPeriodos,gmat:vGmat,actas:vActas,gcursos:vGcursos,reportes:vReportes,auditoria:vAuditoria,mesa:vMesa,consulta:vConsulta};
+ const views={modulos:vModulos,inicio:vInicio,horario:vHorario,pagos:vPagos,notas:vNotas,plan:vPlan,asistencia:vAsistencia,situacion:vSituacion,tesis:vTesis,tramites:vTramites,av_cursos:vAvCursos,av_resumen:vAvResumen,av_unidades:vAvUnidades,av_tareas:vAvTareas,av_calif:vAvCalif,mat_pago:vMatPago,mat_hab:vMatHab,mat_sel:vMatSel,mat_fin:vMatFin,panel:vPanel,usuarios:vUsuarios,periodos:vPeriodos,gmat:vGmat,actas:vActas,gcursos:vGcursos,reportes:vReportes,auditoria:vAuditoria,mesa:vMesa,consulta:vConsulta,doc_panel:vDocPanel,doc_cursos:vDocCursos,doc_estudiantes:vDocEstudiantes,doc_notas:vDocNotas,doc_asistencia:vDocAsistencia,doc_actas:vDocActas,doc_silabo:vDocSilabo};
  let body;
  try{body=(views[route]||vInicio)()}catch(err){console.error(err);body=main('<div class="pn" style="padding:16px">Ocurrió un error al mostrar la vista. Restablezca los datos demo.</div>')}
  document.getElementById('app').innerHTML=`<div class="app">${head()}${side?`<div class="bd">${side}${body}</div>`:body}</div>`;
