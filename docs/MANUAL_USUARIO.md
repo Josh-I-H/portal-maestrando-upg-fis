@@ -1,6 +1,6 @@
 # Manual de usuario — Portal del Maestrando (Prototipo UPG-FIS)
 
-**Versión:** 1.0 · **Fecha:** 18 de diciembre de 2026  
+**Versión:** 1.1 · **Fecha:** diciembre de 2026  
 **Usuario objetivo:** maestrandos, docentes, administradores y personal de soporte de la UPG-FIS.
 
 ## 1. Acceso
